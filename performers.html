@@ -3,24 +3,66 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Исполнители в электронном фонограммархиве"><title>Исполнители — Фонограммархив</title>
-  <link rel="stylesheet" href="archive.css"><script src="archive.js" defer></script>
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="archive-catalog.css?v=7">
+  <link rel="stylesheet" href="archive-section.css?v=2">
+  <link rel="stylesheet" href="portal-footer.css">
+  <link rel="stylesheet" href="archive-header.css?v=2">
+  <script src="archive-header.js?v=2" defer></script>
+  <script src="archive-catalog-data.js?v=3" defer></script>
+  <script src="archive-performers.js" defer></script>
 </head>
-<body data-page="performers">
-  <header class="archive-header"><div class="archive-page-width archive-header-inner"><div class="archive-identity"><a class="archive-return" href="portal-prototype.html" aria-label="Вернуться на портал"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><a class="archive-brand" href="phonogram-archive.html"><span class="archive-brand-mark"><img src="public/logo.png" alt=""></span><span class="archive-brand-copy"><strong>Электронный фонограммархив</strong><small>Лаборатория этномузыковедения им. Ю. И. Шейкина</small></span></a></div><nav class="archive-nav" id="archive-navigation"><a href="phonogram-archive.html#catalog">Каталог</a><a href="expeditions.html">Экспедиции</a><a class="is-active" href="performers.html">Исполнители</a><a href="archive-about.html">Об архиве</a></nav><button class="archive-menu" type="button" aria-expanded="false" aria-controls="archive-navigation" aria-label="Открыть меню"><span></span></button></div></header>
-  <main>
-    <section class="inner-hero"><img class="inner-notation" src="public/museum/notation-divider.svg" alt=""><div class="archive-page-width"><div class="breadcrumbs"><a href="phonogram-archive.html">Фонограммархив</a><span>Исполнители</span></div><span class="archive-eyebrow">Носители музыкальной традиции</span><h1>Исполнители</h1><p>Алфавитный указатель певцов, сказителей, музыкантов и участников обрядов, чьи исполнения хранятся в архиве.</p></div></section>
-    <div class="archive-page-width inner-main">
-      <section class="content-section"><div class="section-heading"><div><span class="section-kicker">Указатель</span><h2>Имена в коллекции</h2></div><span class="result-count">Демонстрационные карточки</span></div>
-        <div class="collection-grid">
-          <a class="collection-card person-card" href="performer.html"><span class="avatar-letter">Г</span><div class="collection-card-top"><span>Эвенки</span><span>2 фонограммы</span></div><h3>Готовцева Анна Егоровна</h3><p>Исполнительница песенной традиции.</p><b>Открыть страницу →</b></a>
-          <a class="collection-card person-card" href="performer.html"><span class="avatar-letter">Н</span><div class="collection-card-top"><span>Саха</span><span>1 фонограмма</span></div><h3>Николаев Егор Иосифович</h3><p>Исполнитель звукоподражательной традиции.</p><b>Открыть страницу →</b></a>
-          <a class="collection-card person-card" href="performer.html"><span class="avatar-letter">Д</span><div class="collection-card-top"><span>Эвенки</span><span>1 фонограмма</span></div><h3>Обрядовый коллектив «Дылкэн»</h3><p>Коллективное исполнение обрядовой песни.</p><b>Открыть страницу →</b></a>
-          <a class="collection-card person-card" href="performer.html"><span class="avatar-letter">К</span><div class="collection-card-top"><span>Эвенки</span><span>1 фонограмма</span></div><h3>Колодезникова, Егорова, Лыскаева</h3><p>Коллективное исполнение кругового танца.</p><b>Открыть страницу →</b></a>
+<body class="catalog-page archive-index" data-page="performers">
+  <header class="archive-site-header" id="top" data-archive-section="performers"></header>
+  <main class="catalog-width archive-index-main">
+    <section class="catalog-hero" aria-labelledby="archive-index-title">
+      <div class="catalog-aurora" aria-hidden="true"></div>
+      <h1 id="archive-index-title">Исполнители</h1>
+      <p>Алфавитный указатель певцов, сказителей, музыкантов и участников обрядов, чьи исполнения хранятся в архиве.</p>
+    </section>
+    <div class="archive-index-content">
+      <section class="content-section" aria-labelledby="performers-list-title">
+        <div class="performers-tools">
+          <label class="catalog-search">
+            <span class="catalog-lens" aria-hidden="true"></span>
+            <input type="search" id="performers-search" placeholder="Найти исполнителя по имени или фамилии" aria-label="Поиск исполнителей" autocomplete="off">
+          </label>
+          <div class="performers-letters" role="group" aria-label="Алфавитный указатель" data-performers-letters></div>
         </div>
+        <div class="section-heading">
+          <h2 id="performers-list-title">Имена в коллекции</h2>
+          <span class="result-count" data-performers-count role="status"></span>
+        </div>
+        <p data-performers-empty hidden>Исполнители не найдены. Измените запрос или выберите другую букву.</p>
+        <div class="collection-grid performer-directory" data-performers-grid></div>
+        <template id="performer-card-template">
+          <a class="collection-card directory-card">
+            <span class="directory-avatar" aria-hidden="true"></span>
+            <div class="directory-card-copy">
+              <h3></h3>
+              <small hidden></small>
+              <p hidden></p>
+            </div>
+            <span class="directory-arrow" aria-hidden="true">→</span>
+          </a>
+        </template>
       </section>
     </div>
   </main>
-  <footer class="archive-footer"><div class="archive-page-width archive-footer-inner"><div><strong>Электронный фонограммархив Лаборатории этномузыковедения им. Ю. И. Шейкина</strong><p>Полевые аудиозаписи традиционной музыки народов России и Северной Азии.</p></div><nav><a href="phonogram-archive.html#catalog">Каталог</a><a href="expeditions.html">Экспедиции</a><a href="performers.html">Исполнители</a><a href="archive-about.html">Об архиве</a></nav><div><span class="footer-caption">Основной портал</span><p><a href="portal-prototype.html">Лаборатория этномузыковедения</a><br>Якутск, Республика Саха (Якутия)</p></div></div></footer>
+  <footer class="footer" id="contacts">
+  <div class="catalog-width footerInner">
+    <div class="footerBrand">
+      <a class="footerBrandLink" href="portal-prototype.html">
+        <span class="footerBrandMark"><img src="public/logo.png" alt=""></span>
+        <span class="footerBrandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><span>Цифровой архив исследовательской коллекции</span></span>
+      </a>
+      <p class="footerAddress">Якутск, Республика Саха (Якутия)<br><br><a href="tel:+74112000000">+7 (4112) 00-00-00</a><br><a href="mailto:info@ethnomusic-lab.ru">info@ethnomusic-lab.ru</a></p>
+      <p class="footerCopy">© 2026 Лаборатория. Все права защищены.</p>
+    </div>
+    <nav class="footerNav" aria-label="Навигация в подвале"><a href="portal-prototype.html">Главная</a><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей музыкальных инструментов</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
+    <div><p class="footerSocialTitle">Мы в соцсетях:</p><div class="footerSocials"><a class="footerSocial" href="#" aria-label="Telegram">TG</a><a class="footerSocial" href="#" aria-label="Яндекс Дзен">Я</a><a class="footerSocial" href="#" aria-label="ВКонтакте">VK</a></div></div>
+  </div>
+</footer>
 </body>
 </html>
 

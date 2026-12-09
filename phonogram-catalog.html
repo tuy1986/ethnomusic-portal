@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог полевых записей электронного фонограммархива">
+  <title>Каталог — Электронный фонограммархив</title>
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="archive-catalog.css?v=7">
+  <link rel="stylesheet" href="portal-footer.css">
+  <script src="archive-catalog-data.js?v=3" defer></script>
+  <script src="archive-catalog.js?v=5" defer></script>
+  <link rel="stylesheet" href="archive-header.css?v=2">
+  <script src="archive-header.js?v=2" defer></script>
+</head>
+<body class="catalog-page">
+  <header class="archive-site-header" id="top" data-archive-section="catalog"></header>
+  <main class="catalog-width">
+    <section class="catalog-hero" aria-labelledby="catalog-title">
+      <div class="catalog-aurora" aria-hidden="true"></div>
+      <h1 id="catalog-title">Аудиоархив</h1>
+      <p>Полевые записи традиционной музыки народов Сибири.</p>
+    </section>
+
+    <div class="catalog-layout">
+      <aside class="catalog-filters" aria-labelledby="catalog-filters-title">
+        <div class="catalog-filter-header">
+          <h2 id="catalog-filters-title">Фильтры</h2>
+          <button type="button" data-catalog-reset>Сбросить все</button>
+        </div>
+        <div data-catalog-facets></div>
+      </aside>
+      <section class="catalog-content" aria-label="Записи каталога">
+        <label class="catalog-search">
+          <span class="catalog-lens" aria-hidden="true"></span>
+          <input type="search" id="catalog-search" aria-label="Поиск по записям" placeholder="Поиск по записям, исполнителям, местам, текстам…">
+        </label>
+        <section class="catalog-discover" aria-labelledby="catalog-discover-title">
+          <h2 id="catalog-discover-title">Открывайте архив</h2>
+          <div class="catalog-tiles" data-catalog-tiles></div>
+        </section>
+        <div class="catalog-results">
+          <h2 data-catalog-count aria-live="polite">Записи каталога</h2>
+          <span>Демонстрационные данные</span>
+        </div>
+        <p data-catalog-empty hidden>Записи не найдены. Измените запрос или сбросьте фильтры.</p>
+        <div class="catalog-table-container" data-catalog-table>
+          <table class="catalog-table" aria-label="Результаты поиска по фонограммам">
+            <thead><tr><th scope="col">№</th><th scope="col">Название записи</th><th scope="col">Исполнитель</th><th scope="col">Таксономия</th><th scope="col">Длительность</th></tr></thead>
+            <tbody data-catalog-rows></tbody>
+          </table>
+        </div>
+        <nav class="catalog-pagination" data-catalog-pagination aria-label="Страницы результатов" hidden></nav>
+      </section>
+    </div>
+  </main>
+<footer class="footer" id="contacts">
+  <div class="catalog-width footerInner">
+    <div class="footerBrand">
+      <a class="footerBrandLink" href="portal-prototype.html">
+        <span class="footerBrandMark"><img src="public/logo.png" alt=""></span>
+        <span class="footerBrandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><span>Цифровой архив исследовательской коллекции</span></span>
+      </a>
+      <p class="footerAddress">Якутск, Республика Саха (Якутия)<br><br><a href="tel:+74112000000">+7 (4112) 00-00-00</a><br><a href="mailto:info@ethnomusic-lab.ru">info@ethnomusic-lab.ru</a></p>
+      <p class="footerCopy">© 2026 Лаборатория. Все права защищены.</p>
+    </div>
+    <nav class="footerNav" aria-label="Навигация в подвале"><a href="portal-prototype.html">Главная</a><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей музыкальных инструментов</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
+    <div><p class="footerSocialTitle">Мы в соцсетях:</p><div class="footerSocials"><a class="footerSocial" href="#" aria-label="Telegram">TG</a><a class="footerSocial" href="#" aria-label="Яндекс Дзен">Я</a><a class="footerSocial" href="#" aria-label="ВКонтакте">VK</a></div></div>
+  </div>
+</footer>
+</body>
+</html>

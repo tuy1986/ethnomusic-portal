@@ -1,0 +1,105 @@
+.portal-section-intro { padding-bottom: 24px; }
+
+.portal-section-panel {
+  padding: clamp(18px, 3vw, 42px);
+  border: 1px solid #e9f1f9;
+  border-radius: clamp(18px, 3vw, 32px);
+  background: rgba(248, 251, 254, .94);
+}
+
+.portal-section-panel h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.portal-section-search { display: grid; gap: 7px; max-width: 580px; }
+.portal-section-search label { font-weight: 650; }
+.portal-section-search input { min-height: 44px; }
+.portal-section-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+
+.portal-section-tabs button {
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid #cbd3e1;
+  border-radius: 12px;
+  background: #f5f7fc;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.portal-section-tabs button[aria-pressed="true"] {
+  color: #fff;
+  border-color: transparent;
+  background: var(--science-button-gradient);
+}
+
+.portal-section-tabs button:hover { filter: brightness(.94); }
+.image-archive-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+
+.image-archive-card {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #d6deea;
+  border-radius: 18px;
+  background: #fff;
+  text-align: start;
+}
+
+.image-archive-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #17273b;
+}
+
+.image-archive-card strong { padding: 14px 17px; }
+.image-archive-card:hover strong { color: var(--accent); text-decoration: underline; }
+.image-viewer { width: min(900px, calc(100% - 28px)); max-height: 94dvh; overflow: auto; padding: clamp(14px, 3vw, 28px); border: none; border-radius: 20px; background: #fbfcff; }
+.image-viewer::backdrop { background: #061123d9; }
+.image-viewer-heading, .image-viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.image-viewer-heading h2 { margin: 0; }
+.image-viewer figure { margin: 16px 0; }
+.image-viewer figure img { display: block; width: 100%; max-height: 65dvh; object-fit: contain; background: #17273b; }
+.image-viewer figcaption { padding-top: 8px; }
+.image-viewer a, .ethnos-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.school-content > section + section { margin-top: clamp(34px, 5vw, 62px); }
+.school-profile { display: grid; grid-template-columns: minmax(200px, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 4vw, 56px); }
+.school-profile figure { margin: 0; }
+.school-profile figure img { display: block; width: 100%; border-radius: 18px; }
+.school-profile figcaption, .school-work span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.school-profile .school-lead { font-size: clamp(17px, 2vw, 22px); }
+.school-profile .science-primary { white-space: normal; }
+
+.school-work { display: flex; gap: 18px; align-items: center; width: fit-content; padding: 14px 18px; border-radius: 16px; background: #fff; }
+.school-work img { width: 94px; height: 115px; object-fit: contain; }
+.school-work h3, .ethnos-person h3 { margin: 0 0 8px; }
+.portal-section-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap: 14px; }
+.portal-section-grid > * { min-width: 0; padding: 17px; background: #fff; border: 1px solid #dce3ee; border-radius: 15px; }
+.portal-section-grid > a strong, .portal-section-grid > a span { display: block; }
+.portal-section-grid > a span { margin-top: 5px; color: var(--muted); }
+.ethnos-directory-intro { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin-bottom: 18px; }
+.ethnos-directory-intro p { margin: 0; }
+.ethnos-links { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 14px; }
+.ethnos-map-groups { margin-top: 48px; }
+.ethnos-selected { scroll-margin-block: 20px; padding: 16px; border-radius: 16px; background: #e9effa; }
+.ethnos-selected > h3 { margin: 0 0 8px; }
+.ethnos-selected .portal-section-grid { margin-top: 14px; }
+
+@media(max-width:900px) {
+  .image-archive-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:620px) {
+  .school-profile { grid-template-columns: 1fr; }
+}
+
+@media(max-width:430px) {
+  .image-archive-grid { grid-template-columns: 1fr; }
+  .image-viewer-controls .science-secondary { white-space: normal; }
+}

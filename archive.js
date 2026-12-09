@@ -4,6 +4,7 @@
     {
       title: "Эбэм ырыата (Песня бабушки)",
       performer: "Готовцева Анна Егоровна",
+      performerId: "gotovtseva",
       year: "2014",
       ethnos: "Эвенки",
       genre: "Песня",
@@ -15,6 +16,7 @@
     {
       title: "Эбэҥкилии ырыа (Эвенкийская песня)",
       performer: "Готовцева Анна Егоровна",
+      performerId: "gotovtseva",
       year: "2014",
       ethnos: "Эвенки",
       genre: "Песня",
@@ -26,6 +28,7 @@
     {
       title: "Табаны ыҥырыы (Зов оленя)",
       performer: "Николаев Егор Иосифович",
+      performerId: "nikolaev",
       year: "2014",
       ethnos: "Саха",
       genre: "Звукоподражание",
@@ -37,6 +40,7 @@
     {
       title: "Морсуо оҕото (Песня о Морсуо)",
       performer: "Обрядовый коллектив «Дылкэн»",
+      performerId: "dylken",
       year: "2014",
       ethnos: "Эвенки",
       genre: "Обрядовая песня",
@@ -48,6 +52,7 @@
     {
       title: "Ёхорьё (эвенкийский круговой танец)",
       performer: "Н. П. Колодезникова, М. И. Егорова, Л. И. Лыскаева",
+      performerId: "yokhoryo",
       year: "2014",
       ethnos: "Эвенки",
       genre: "Танцевальная песня",
@@ -57,6 +62,20 @@
       src: archiveBase + "10.%20Ехорье.mp3"
     }
   ];
+
+  function setPerformerLink(link, track) {
+    link.href = `performer.html?name=${track.performerId}`;
+    link.textContent = track.performer;
+  }
+
+  if (document.body.dataset.page === "performer") {
+    window.renderArchivePerformer?.(tracks);
+  }
+
+  if (document.body.dataset.page === "record") {
+    window.renderArchiveRecord?.(tracks);
+    return;
+  }
 
   const playIcon = '<svg class="media-glyph media-glyph-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 6.6 18 12l-9.8 5.4Z"/></svg>';
   const pauseIcon = '<svg class="media-glyph media-glyph-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.75 7v10M15.25 7v10" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg>';
@@ -132,7 +151,11 @@
   function updateCopy() {
     const track = currentTrack();
     document.querySelectorAll("[data-current-title]").forEach((element) => { element.textContent = track.title; });
-    document.querySelectorAll("[data-current-meta]").forEach((element) => { element.textContent = `${track.performer} · ${track.year}`; });
+    document.querySelectorAll("[data-current-meta]").forEach((element) => {
+      if (!element.querySelector("[data-current-performer]")) element.textContent = `${track.performer} · ${track.year}`;
+    });
+    document.querySelectorAll("[data-current-performer]").forEach((link) => setPerformerLink(link, track));
+    document.querySelectorAll("[data-current-year]").forEach((element) => { element.textContent = ` · ${track.year}`; });
     document.querySelectorAll("[data-current-tag]").forEach((element) => { element.textContent = `Выбранная запись · ${track.ethnos} · ${track.genre}`; });
     document.querySelectorAll("[data-current-thumb]").forEach((element) => {
       element.src = track.thumb;

@@ -6,32 +6,13 @@
   <meta name="description" content="Электронный фонограммархив Лаборатории этномузыковедения им. Ю. И. Шейкина">
   <title>Электронный фонограммархив — Лаборатория этномузыковедения</title>
   <link rel="stylesheet" href="archive.css?v=20261012-2">
-  <link rel="stylesheet" href="archive-home.css?v=20261012-9">
-  <script src="archive.js?v=20261012-7" defer></script>
+  <link rel="stylesheet" href="archive-home.css?v=header-2">
+  <script src="archive.js?v=performer-1" defer></script>
+  <link rel="stylesheet" href="archive-header.css?v=2">
+  <script src="archive-header.js?v=2" defer></script>
 </head>
 <body class="archive-home-v2" data-page="archive-home" data-initial-track="0">
-  <header class="archive-home-header" id="top">
-    <div class="archive-home-width archive-home-header-inner">
-      <div class="archive-home-identity">
-        <a class="archive-home-return" href="portal-prototype.html" aria-label="Вернуться на страницу лаборатории">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-        </a>
-        <a class="archive-home-brand" href="phonogram-archive.html" aria-label="Электронный фонограммархив — главная">
-          <img src="public/museum/logo-white.png" alt="">
-          <span>Электронный<br>фонограммархив</span>
-        </a>
-      </div>
-
-      <nav class="archive-home-nav archive-nav" id="archive-navigation" aria-label="Навигация фонограммархива">
-        <a class="is-active" href="phonogram-archive.html">Главная</a>
-        <a href="#performers">Исполнители</a>
-        <a href="#genres">Жанры</a>
-        <a href="#ethnoses">Этносы</a>
-      </nav>
-
-      <button class="archive-menu archive-home-menu" type="button" aria-expanded="false" aria-controls="archive-navigation" aria-label="Открыть меню"><span></span></button>
-    </div>
-  </header>
+  <header class="archive-site-header" id="top" data-archive-section="home"></header>
 
   <main>
     <section class="archive-stage" aria-label="Аудиоплеер и навигация по архиву">
@@ -53,11 +34,11 @@
           </details>
           <details class="archive-filter">
             <summary>Жанр</summary>
-            <div class="filter-links"><a href="#genres">Все жанры</a><a href="phonogram-archive.html?genre=song#genres">Песни</a><a href="phonogram-archive.html?genre=legend#genres">Предания</a></div>
+            <div class="filter-links"><a href="phonogram-catalog.html#catalog-genre">Все жанры</a><a href="phonogram-catalog.html?genre=song">Песни</a><a href="phonogram-catalog.html?genre=legend">Предания</a></div>
           </details>
           <details class="archive-filter">
             <summary>Этнос</summary>
-            <div class="filter-links"><a href="#ethnoses">Все этносы</a><a href="phonogram-archive.html?ethnos=sakha#ethnoses">Якуты (саха)</a><a href="phonogram-archive.html?ethnos=evenki#ethnoses">Эвенки</a></div>
+            <div class="filter-links"><a href="phonogram-catalog.html#catalog-ethnos">Все этносы</a><a href="phonogram-catalog.html?ethnos=sakha">Якуты (саха)</a><a href="phonogram-catalog.html?ethnos=evenki">Эвенки</a></div>
           </details>
         </aside>
 
@@ -74,7 +55,7 @@
             <img class="now-playing-thumb" data-current-thumb src="public/archive/performer-gargulgyrgyna.jpg" alt="">
             <div class="now-playing-copy">
               <strong data-current-title>Эбэм ырыата (Песня бабушки)</strong>
-              <span data-current-meta>Готовцева Анна Егоровна · 2014</span>
+              <span data-current-meta><a data-current-performer href="performer.html?name=gotovtseva">Готовцева Анна Егоровна</a><span data-current-year> · 2014</span></span>
             </div>
           </article>
 
@@ -110,36 +91,41 @@
             <span class="playlist-index">1</span>
             <button type="button" data-track-play="0">
               <img src="public/archive/performer-gargulgyrgyna.jpg" alt="">
-              <span><strong>Эбэм ырыата (Песня бабушки)</strong><small>Готовцева Анна Егоровна</small></span>
+              <strong>Эбэм ырыата (Песня бабушки)</strong>
             </button>
+            <a class="playlist-performer" href="performer.html?name=gotovtseva">Готовцева Анна Егоровна</a>
           </li>
           <li class="archive-playlist-item" data-track="1">
             <span class="playlist-index">2</span>
             <button type="button" data-track-play="1">
               <img src="public/archive/performer-kimonko.jpg" alt="">
-              <span><strong>Эбэҥкилии ырыа (Эвенкийская песня)</strong><small>Готовцева Анна Егоровна</small></span>
+              <strong>Эбэҥкилии ырыа (Эвенкийская песня)</strong>
             </button>
+            <a class="playlist-performer" href="performer.html?name=gotovtseva">Готовцева Анна Егоровна</a>
           </li>
           <li class="archive-playlist-item" data-track="2">
             <span class="playlist-index">3</span>
             <button type="button" data-track-play="2">
               <span class="playlist-genre-thumb genre-blue"><img src="public/archive/ornaments/ornament-4-1.png" alt=""></span>
-              <span><strong>Табаны ыҥырыы (Зов оленя)</strong><small>Николаев Егор Иосифович</small></span>
+              <strong>Табаны ыҥырыы (Зов оленя)</strong>
             </button>
+            <a class="playlist-performer" href="performer.html?name=nikolaev">Николаев Егор Иосифович</a>
           </li>
           <li class="archive-playlist-item" data-track="3">
             <span class="playlist-index">4</span>
             <button type="button" data-track-play="3">
               <img src="public/archive/performer-kalyundziga.jpg" alt="">
-              <span><strong>Морсуо оҕото (Песня о Морсуо)</strong><small>Коллектив «Дылкэн»</small></span>
+              <strong>Морсуо оҕото (Песня о Морсуо)</strong>
             </button>
+            <a class="playlist-performer" href="performer.html?name=dylken">Коллектив «Дылкэн»</a>
           </li>
           <li class="archive-playlist-item" data-track="4">
             <span class="playlist-index">5</span>
             <button type="button" data-track-play="4">
               <span class="playlist-genre-thumb genre-pink"><img src="public/archive/ornaments/ornament-8-1.png" alt=""></span>
-              <span><strong>Ёхорьё (эвенкийский круговой танец)</strong><small>Н. Колодезникова и другие</small></span>
+              <strong>Ёхорьё (эвенкийский круговой танец)</strong>
             </button>
+            <a class="playlist-performer" href="performer.html?name=yokhoryo">Н. Колодезникова и другие</a>
           </li>
         </ol>
       </div>
@@ -169,25 +155,25 @@
       </section>
 
       <section class="archive-home-width archive-home-section" id="genres">
-        <div class="archive-section-heading"><h2>Жанры</h2></div>
+        <div class="archive-section-heading"><h2>Жанры</h2><a href="phonogram-catalog.html">Весь каталог <span>→</span></a></div>
         <div class="genre-grid">
-          <a class="gradient-card genre-card genre-card-rose" href="phonogram-archive.html?genre=imitation">
+          <a class="gradient-card genre-card genre-card-rose" href="phonogram-catalog.html?genre=imitation">
             <img src="public/archive/ornaments/ornament-4.png" alt="">
             <strong>Звукоподражание</strong>
           </a>
-          <a class="gradient-card genre-card genre-card-amber" href="phonogram-archive.html?genre=song">
+          <a class="gradient-card genre-card genre-card-amber" href="phonogram-catalog.html?genre=song">
             <img src="public/archive/ornaments/ornament-3.png" alt="">
             <strong>Песня</strong>
           </a>
-          <a class="gradient-card genre-card genre-card-mint" href="phonogram-archive.html?genre=legend">
+          <a class="gradient-card genre-card genre-card-mint" href="phonogram-catalog.html?genre=legend">
             <img src="public/archive/ornaments/ornament-5.png" alt="">
             <strong>Предание</strong>
           </a>
-          <a class="gradient-card genre-card genre-card-blue" href="phonogram-archive.html?genre=lullaby">
+          <a class="gradient-card genre-card genre-card-blue" href="phonogram-catalog.html?genre=lullaby">
             <img src="public/archive/ornaments/ornament-6.png" alt="">
             <strong>Колыбельная</strong>
           </a>
-          <a class="gradient-card genre-card genre-card-pink" href="phonogram-archive.html?genre=tale">
+          <a class="gradient-card genre-card genre-card-pink" href="phonogram-catalog.html?genre=tale">
             <img src="public/archive/ornaments/ornament-8.png" alt="">
             <strong>Сказание</strong>
           </a>
@@ -197,10 +183,10 @@
       <section class="archive-home-width archive-home-section archive-ethnos-section" id="ethnoses">
         <div class="archive-section-heading"><h2>Этносы</h2></div>
         <div class="ethnos-grid">
-          <a class="gradient-card ethnos-card ethnos-card-nanai" href="phonogram-archive.html?ethnos=nanai"><strong>Нанайцы</strong></a>
-          <a class="gradient-card ethnos-card ethnos-card-chukchi" href="phonogram-archive.html?ethnos=chukchi"><strong>Чукчи</strong></a>
-          <a class="gradient-card ethnos-card ethnos-card-evenki" href="phonogram-archive.html?ethnos=evenki"><strong>Эвенки</strong></a>
-          <a class="gradient-card ethnos-card ethnos-card-sakha" href="phonogram-archive.html?ethnos=sakha"><strong>Якуты<br>(саха)</strong></a>
+          <a class="gradient-card ethnos-card ethnos-card-nanai" href="phonogram-catalog.html?ethnos=nanai"><strong>Нанайцы</strong></a>
+          <a class="gradient-card ethnos-card ethnos-card-chukchi" href="phonogram-catalog.html?ethnos=chukchi"><strong>Чукчи</strong></a>
+          <a class="gradient-card ethnos-card ethnos-card-evenki" href="phonogram-catalog.html?ethnos=evenki"><strong>Эвенки</strong></a>
+          <a class="gradient-card ethnos-card ethnos-card-sakha" href="phonogram-catalog.html?ethnos=sakha"><strong>Якуты<br>(саха)</strong></a>
         </div>
       </section>
     </div>
@@ -222,9 +208,9 @@
         <a href="portal-prototype.html">Главная</a>
         <a href="portal-prototype.html#map">Народы</a>
         <a href="archive-about.html">Материалы</a>
-        <a href="portal-prototype.html#sheykin">Ю. И. Шейкин</a>
+        <a href="scientific-school.html">Научная школа</a>
         <a href="phonogram-archive.html">Аудиоархив</a>
-        <a href="portal-prototype.html#gallery">Фотогалерея</a>
+        <a href="image-archive.html">Архив изображений</a>
       </nav>
 
       <div class="archive-socials">

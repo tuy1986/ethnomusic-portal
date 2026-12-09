@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Лаборатория этномузыковедения — прототип v2</title>
+<link rel="stylesheet" href="portal-shell.css?v=sections">
+<script src="portal-shell.js" defer></script>
+<script src="portal-ethnos-data.js"></script>
 <style>:root {
   --page: 1440px;
   --surface: rgba(235, 237, 239, .56);
@@ -34,82 +37,6 @@ button { color: inherit; }
   margin-inline: auto;
 }
 
-.siteHeader {
-  position: absolute;
-  z-index: 30;
-  inset: 0 0 auto;
-  color: #fff;
-}
-.headerInner {
-  min-height: 112px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 320px;
-}
-.brandMark {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 8px 24px rgba(0,0,0,.12);
-}
-.brandMark img { width: 44px; height: 44px; object-fit: contain; }
-.brandText { display: flex; flex-direction: column; line-height: 1.2; }
-.brandText strong { font-size: 16px; font-weight: 650; }
-.brandText small { margin-top: 5px; font-size: 13px; opacity: .82; }
-.desktopNav { display: flex; align-items: center; gap: clamp(24px, 3.2vw, 52px); }
-.desktopNav a {
-  position: relative;
-  padding: 10px 0;
-  font-size: 14px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  opacity: .86;
-  transition: opacity .2s ease;
-}
-.desktopNav a:hover { opacity: 1; }
-.desktopNav a.isActive::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 1px;
-  height: 1px;
-  background: currentColor;
-}
-
-.siteVideoBackground {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  width: 100vw;
-  height: 100svh;
-  overflow: hidden;
-  background: #13243a url('public/hero-poster.jpg') center / cover no-repeat;
-  pointer-events: none;
-}
-.siteVideoBackground video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.siteVideoShade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5,16,31,.28) 0%, rgba(5,16,31,.03) 42%, rgba(5,16,31,.20) 100%),
-    linear-gradient(90deg, rgba(5,16,31,.22), transparent 56%);
-}
 
 main,
 .footer { position: relative; z-index: 1; }
@@ -623,9 +550,6 @@ main,
 }
 
 @media (max-width: 1120px) {
-  .desktopNav { gap: 22px; }
-  .desktopNav a { font-size: 12px; }
-  .brandText strong { max-width: 290px; }
   .mapLegend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mapStage { grid-template-columns: minmax(0,1fr) 205px; }
   .galleryRail { grid-template-rows: 310px 220px 220px; }
@@ -633,12 +557,6 @@ main,
 
 @media (max-width: 860px) {
   .pageWidth { width: min(calc(100% - 28px), var(--page)); }
-  .headerInner { min-height: 90px; }
-  .brandText strong { font-size: 13px; }
-  .brandText small { font-size: 11px; }
-  .brandMark { width: 48px; height: 48px; flex-basis: 48px; }
-  .brandMark img { width: 36px; height: 36px; }
-  .desktopNav { display: none; }
   .hero, .heroContent { min-height: 100svh; }
   .heroContent { padding-bottom: 110px; }
   .heroTitle h1 { font-size: clamp(42px, 12vw, 64px); }
@@ -661,9 +579,6 @@ main,
 }
 
 @media (max-width: 560px) {
-  .brand { min-width: 0; }
-  .brandText strong { max-width: 230px; font-size: 12px; }
-  .brandText small { display: none; }
   .heroContent { padding-bottom: 86px; }
   .heroTitle h1 { font-size: 44px; }
   .heroTitle p { font-size: 14px; }
@@ -696,13 +611,12 @@ main,
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
-  .siteVideoBackground video { display: none; }
 }
 
 .staticMapSvg { position:absolute; inset:0; width:100%; height:100%; }
 </style>
+<link rel="stylesheet" href="portal-footer.css">
 <style>
-.desktopNav { gap: clamp(18px, 2.2vw, 34px); }
 .audioPanel { position:relative; isolation:isolate; color:#f4f7f8; padding-inline:clamp(18px,3.2vw,46px); border:0; border-radius:var(--radius-lg); background:linear-gradient(105deg,rgba(8,20,35,.75),rgba(21,38,55,.63) 52%,rgba(9,31,45,.7)); box-shadow:0 24px 70px rgba(7,18,30,.18); backdrop-filter:blur(9px) saturate(.9); }
 .audioPanel::before { content:none; }
 .audioPanel .eyebrow.dark { color:rgba(235,245,247,.58); }
@@ -720,8 +634,6 @@ main,
 .audioArchiveLink { display:inline-flex; align-items:center; gap:10px; color:rgba(244,249,250,.78); font-size:13px; font-weight:650; white-space:nowrap; cursor:pointer; }
 .audioArchiveLink b { color:#52d6ce; font-size:16px; font-weight:500; }
 @media (max-width:520px) { .audioArchiveLink { gap:6px; font-size:11px; } }
-.desktopNav a::after { content:""; position:absolute; left:0; right:0; bottom:1px; height:1px; background:currentColor; transform: scaleX(0); transform-origin: right; transition: transform .2s ease; }
-.desktopNav a:hover::after, .desktopNav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 .mapStage { width:93%; margin-inline:auto; grid-template-columns: minmax(0, 1fr) 218px; gap: 24px; }
 .waveform { height:120px; align-items:center; gap:4px; max-width:620px; padding:0; margin-bottom:16px; }
 .waveform::before { inset:20px -12px 14px; border-radius:48% 52% 46% 54%; background:radial-gradient(ellipse at 12% 48%,rgba(189,73,255,.34),transparent 36%),radial-gradient(ellipse at 38% 51%,rgba(77,108,255,.42),transparent 43%),radial-gradient(ellipse at 64% 46%,rgba(22,225,202,.46),transparent 43%),radial-gradient(ellipse at 86% 52%,rgba(64,177,255,.34),transparent 36%); filter:blur(22px); opacity:.88; transform:skewX(-7deg); }
@@ -757,33 +669,10 @@ main,
 .auroraTextLink { display: inline-flex; align-items: center; gap: 14px; margin-top: 13px; padding-bottom: 5px; border-bottom: 1px solid rgba(90,85,166,.24); font-size: 13px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; }
 .auroraTextLink span { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #df5ba7, #856bd0 50%, #18c5bd); transition: transform .2s ease; }
 .auroraTextLink:hover span { transform: translateX(4px); }
-.footer { position:relative; overflow:hidden; color:#fff; border-top:1px solid rgba(224,241,246,.16); border-radius:38px 38px 0 0; padding:0; background:linear-gradient(110deg,rgba(8,22,37,.68),rgba(18,39,55,.58) 52%,rgba(7,29,43,.66)); backdrop-filter:blur(7px) saturate(.92); -webkit-backdrop-filter:blur(7px) saturate(.92); }
-.footer::before,.footer::after { content:none; }
-.footerInner { position:relative; z-index:1; min-height:430px; display:grid; grid-template-columns:1.25fr .7fr .7fr; align-items:start; gap:80px; padding-top:76px; padding-bottom:55px; color:rgba(239,247,249,.7); font-size:14px; }
-.footerInner::before,.footerInner::after { content:none; }
-.footerInner > * { position:relative; z-index:1; }
-.footerBrand { min-width:0; }
-.footerBrandLink { display:inline-flex; align-items:center; gap:14px; min-width:0; }
-.footerBrandMark { width:58px; height:58px; flex:0 0 58px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 8px 24px rgba(0,0,0,.12); }
-.footerBrandMark img { width:44px; height:44px; object-fit:contain; }
-.footerBrandText { display:flex; min-width:0; flex-direction:column; line-height:1.2; }
-.footerBrandText strong { max-width:390px; color:#fff; font-size:17px; font-weight:650; line-height:1.35; text-shadow:0 1px 12px rgba(4,16,28,.24); }
-.footerBrandText span { margin-top:5px; color:rgba(255,255,255,.64); font-size:13px; }
-.footerAddress { margin:42px 0 0; color:rgba(255,255,255,.7); font-size:14px; line-height:1.8; }
-.footerAddress a { color:rgba(255,255,255,.9); }
-.footerAddress a:hover,.footerNav a:hover { color:#89e9ea; }
-.footerCopy { margin-top:54px; color:rgba(255,255,255,.54); font-size:12px; text-transform:uppercase; }
-.footerNav { display:grid; align-content:start; gap:18px; font-size:14px; }
-.footerSocialTitle { margin:0 0 22px; color:rgba(255,255,255,.92); font-size:14px; }
-.footerSocials { display:flex; gap:14px; }
-.footerSocial { width:46px; height:46px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.34); border-radius:50%; color:#fff; font-size:15px; font-weight:800; transition:background .2s ease,border-color .2s ease; }
-.footerSocial:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.7); }
 @media (max-width:1120px) { .mapStage { width:100%; grid-template-columns:minmax(0,1fr) 205px; gap:18px; } .sheykinPanel { grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr); gap:34px; } }
-@media (max-width:860px) { .sheykinPanel { grid-template-columns:1fr; } .sheykinPhoto { min-height:360px; } .footerInner { grid-template-columns:1fr 1fr; gap:48px; } .footerBrand { grid-column:1/-1; } }
-@media (max-width:560px) { .waveform { height:84px; } .sheykinPanel { padding:16px; } .sheykinPhoto { min-height:270px; border-radius:15px; } .sheykinCopy { padding:18px 4px 10px; } .sheykinCopy h2 { font-size:36px; } .sheykinCopy .sheykinLead { font-size:16px; } .footer { padding:0; border-radius:26px 26px 0 0; } .footerInner { grid-template-columns:1fr; gap:44px; min-height:0; padding-top:58px; padding-bottom:46px; } .footerBrand { grid-column:auto; } .footerBrandMark { width:52px; height:52px; flex-basis:52px; } .footerBrandMark img { width:39px; height:39px; } .footerBrandText strong { font-size:15px; } .footerBrandText span { font-size:12px; } .footerCopy { margin-top:38px; } }
+@media (max-width:860px) { .sheykinPanel { grid-template-columns:1fr; } .sheykinPhoto { min-height:360px; } }
+@media (max-width:560px) { .waveform { height:84px; } .sheykinPanel { padding:16px; } .sheykinPhoto { min-height:270px; border-radius:15px; } .sheykinCopy { padding:18px 4px 10px; } .sheykinCopy h2 { font-size:36px; } .sheykinCopy .sheykinLead { font-size:16px; } }
 body { overflow-x:hidden; }
-.headerInner { position:relative; }
-.menuToggle,.mobileNav { display:none; }
 .directionArrow { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#5f6670; background:rgba(255,255,255,.54); }
 .directionArrow svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .inlineArrow,.auroraButtonArrow { width:17px; height:17px; flex:0 0 17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease; }
@@ -795,19 +684,9 @@ body { overflow-x:hidden; }
 .auroraTextLink { min-width:178px; display:inline-flex; align-items:center; justify-content:space-between; gap:18px; margin-top:13px; padding:11px 14px 11px 17px; border:0; border-radius:12px; color:#fff; background:linear-gradient(105deg,#d96ca9 0%,#866bd1 48%,#24beb7 100%); background-size:220% 100%; box-shadow:0 9px 22px rgba(92,77,190,.2); font-size:13px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; animation:auroraFlow 7s ease-in-out infinite; transition:transform .2s ease,box-shadow .2s ease; }
 .auroraTextLink:hover { transform:translateY(-2px); box-shadow:0 13px 28px rgba(92,77,190,.28); }
 @media (max-width:860px) {
-  .menuToggle { width:46px; height:46px; flex:0 0 46px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:0; border:1px solid rgba(255,255,255,.28); border-radius:50%; color:#fff; background:rgba(8,22,38,.3); backdrop-filter:blur(12px); cursor:pointer; }
-  .menuToggle span { width:19px; height:1.5px; border-radius:2px; background:currentColor; transition:transform .2s ease,opacity .2s ease; }
-  .menuToggle.isOpen span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
-  .menuToggle.isOpen span:nth-child(2) { opacity:0; }
-  .menuToggle.isOpen span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
-  .mobileNav { position:absolute; z-index:40; top:78px; left:0; right:0; display:grid; padding:12px; border:1px solid rgba(255,255,255,.16); border-radius:20px; background:rgba(8,22,38,.9); box-shadow:0 22px 50px rgba(0,0,0,.26); backdrop-filter:blur(18px) saturate(.9); opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-8px); transition:opacity .2s ease,transform .2s ease,visibility .2s ease; }
-  .mobileNav.isOpen { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
-  .mobileNav a { padding:14px 12px; border-bottom:1px solid rgba(255,255,255,.1); font-size:14px; font-weight:650; }
-  .mobileNav a:last-child { border-bottom:0; }
   .mapStage { width:100%; grid-template-columns:1fr; gap:18px; }
 }
 @media (max-width:560px) {
-  .headerInner { gap:12px; }
   .mapPanel { padding:24px 0 20px; }
   .mapHeading,.mapStats { margin-inline:14px; }
   .mapStage { width:100%; grid-template-columns:1fr; gap:0; margin-top:14px; }
@@ -845,9 +724,9 @@ body { overflow-x:hidden; }
 <header class="siteHeader">
   <div class="pageWidth headerInner">
     <a class="brand" href="#top"><span class="brandMark"><img src="public/logo.png" alt=""></span><span class="brandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><small>Цифровой архив исследовательской коллекции</small></span></a>
-    <nav class="desktopNav"><a href="#map">Этносы</a><a href="#archive-content">Фонограммархив</a><a href="#museum">Музей</a><a href="#science">Исследования</a><a href="#sheykin">Ю. И. Шейкин</a></nav>
+    <nav class="desktopNav"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
     <button class="menuToggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Открыть меню"><span></span><span></span><span></span></button>
-    <nav class="mobileNav" id="mobile-navigation" aria-label="Мобильная навигация"><a href="#map">Этносы</a><a href="#archive-content">Фонограммархив</a><a href="#museum">Музей</a><a href="#science">Исследования</a><a href="#sheykin">Ю. И. Шейкин</a></nav>
+    <nav class="mobileNav" id="mobile-navigation" aria-label="Мобильная навигация"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
   </div>
 </header>
 <main>
@@ -860,7 +739,7 @@ body { overflow-x:hidden; }
         <div class="mapStage">
           <div class="mapLegend" id="mapLegend"></div>
           <div class="mapVisual"><div class="mapCanvas"><img src="public/map-outline.svg" alt="Контурная карта Сибири"><svg id="mapOverlay" class="mapOverlay" viewBox="0 0 1242 734" preserveAspectRatio="xMidYMid meet"></svg></div></div>
-          <aside class="mapInfoRail"><article class="peopleCardDock" id="peopleCard"><span class="peopleCardAccent"></span><h3 id="cardTitle"></h3><p id="cardSubtitle"></p><dl><div><dt>Фото:</dt><dd id="cardPhotos"></dd></div><div><dt>Аудио:</dt><dd id="cardAudio"></dd></div><div><dt>Публикации:</dt><dd id="cardPubs"></dd></div></dl><button class="auroraButton" type="button"><span>Подробнее</span><svg class="auroraButtonArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></article></aside>
+          <aside class="mapInfoRail"><article class="peopleCardDock" id="peopleCard"><span class="peopleCardAccent"></span><h3 id="cardTitle"></h3><p id="cardSubtitle"></p><dl><div><dt>Фото:</dt><dd id="cardPhotos"></dd></div><div><dt>Аудио:</dt><dd id="cardAudio"></dd></div><div><dt>Публикации:</dt><dd id="cardPubs"></dd></div></dl><a class="auroraButton" id="peopleDetails" href="ethnoses.html?group=samoyedic"><span>Подробнее</span><svg class="auroraButtonArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></article></aside>
         </div>
         <div class="mapStats"><div><strong>20</strong><span>этносов</span></div><div><strong>170</strong><span>экспедиций</span></div><div><strong>238</strong><span>аудио</span></div></div>
       </div>
@@ -868,7 +747,7 @@ body { overflow-x:hidden; }
     <section class="pageWidth directionGrid" aria-label="Разделы портала">
       <a class="directionCard directionCard-archive" id="archive" href="phonogram-archive.html" aria-label="Электронный фонограммархив"><img src="public/portal/archive-card.svg" alt=""><span class="directionTitleAccent" aria-hidden="true"></span></a>
       <a class="directionCard directionCard-museum" id="museum" href="museum-prototype.html" aria-label="Музей музыкальных инструментов"><img src="public/portal/museum-card.svg" alt=""><span class="directionTitleAccent" aria-hidden="true"></span></a>
-      <a class="directionCard directionCard-science" id="science" href="#" aria-label="Научная деятельность"><img src="public/portal/science-card.svg" alt=""><span class="directionTitleAccent" aria-hidden="true"></span></a>
+      <a class="directionCard directionCard-science" id="science" href="science.html" aria-label="Научная деятельность"><img src="public/portal/science-card.svg" alt=""><span class="directionTitleAccent" aria-hidden="true"></span></a>
     </section>
     <section class="pageWidth contentPanel audioPanel" id="archive-content">
       <div class="sectionHeading compact"><div><span class="eyebrow dark">Фонограммархив</span><h2>Аудиоархив</h2></div><a class="audioArchiveLink" href="phonogram-archive.html">Перейти в фонограммархив <svg class="inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
@@ -879,9 +758,9 @@ body { overflow-x:hidden; }
     </section>
     <section class="pageWidth contentPanel sheykinPanel" id="sheykin">
       <div class="sheykinPhoto"><img src="public/sheykin-archive.jpg" alt="Юрий Ильич Шейкин во время работы с архивными материалами"><span>Из архива лаборатории</span></div>
-      <div class="sheykinCopy"><span class="eyebrow dark">Научная школа</span><h2>Юрий Ильич Шейкин</h2><p class="sheykinLead">Доктор искусствоведения, профессор, исследователь музыкальных культур народов Сибири и Дальнего Востока.</p><p>Собранные и систематизированные им материалы стали основой уникального фольклорного архива и коллекции традиционных музыкальных инструментов. Цифровой портал продолжает эту исследовательскую работу и открывает коллекцию для новых поколений.</p><a class="auroraTextLink" href="https://old2025.agiki.ru/life/institut-segodnya.php" target="_blank" rel="noreferrer">О научной школе <svg class="auroraButtonArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
+      <div class="sheykinCopy"><span class="eyebrow dark">Научная школа</span><h2>Юрий Ильич Шейкин</h2><p class="sheykinLead">Доктор искусствоведения, профессор, исследователь музыкальных культур народов Сибири и Дальнего Востока.</p><p>Собранные и систематизированные им материалы стали основой уникального фольклорного архива и коллекции традиционных музыкальных инструментов. Цифровой портал продолжает эту исследовательскую работу и открывает коллекцию для новых поколений.</p><a class="auroraTextLink" href="scientific-school.html">О научной школе <svg class="auroraButtonArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div>
     </section>
-    <section class="pageWidth contentPanel galleryPanel" id="gallery"><div class="sectionHeading compact"><div><span class="eyebrow dark">Архив изображений</span><h2>Фотогалерея</h2></div><a class="textLink" href="#">Перейти <svg class="inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div><div class="galleryRail"><a class="galleryCard galleryCard1" href="#" aria-label="Экспедиции — полевые материалы народов Сибири"><span class="galleryCopy"><strong>Экспедиции</strong><small>Полевые материалы народов Сибири</small></span></a><a class="galleryCard galleryCard2" href="#" aria-label="Исполнители — певцы, сказители и музыканты"><span class="galleryCopy"><strong>Исполнители</strong><small>Певцы, сказители и музыканты</small></span></a><a class="galleryCard galleryCard3" href="#" aria-label="Инструменты — традиционные музыкальные инструменты"><span class="galleryCopy"><strong>Инструменты</strong><small>Традиционные музыкальные инструменты</small></span></a><a class="galleryCard galleryCard4" href="#" aria-label="Архив — история лаборатории в фотографиях"><span class="galleryCopy"><strong>Архив</strong><small>История лаборатории в фотографиях</small></span></a></div></section>
+    <section class="pageWidth contentPanel galleryPanel" id="gallery"><div class="sectionHeading compact"><div><span class="eyebrow dark">Архив изображений</span><h2>Фотогалерея</h2></div><a class="textLink" href="image-archive.html">Перейти <svg class="inlineArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div><div class="galleryRail"><a class="galleryCard galleryCard1" href="image-archive.html?category=expeditions" aria-label="Экспедиции — полевые материалы народов Сибири"><span class="galleryCopy"><strong>Экспедиции</strong><small>Полевые материалы народов Сибири</small></span></a><a class="galleryCard galleryCard2" href="image-archive.html?category=performers" aria-label="Исполнители — певцы, сказители и музыканты"><span class="galleryCopy"><strong>Исполнители</strong><small>Певцы, сказители и музыканты</small></span></a><a class="galleryCard galleryCard3" href="image-archive.html?category=instruments" aria-label="Инструменты — традиционные музыкальные инструменты"><span class="galleryCopy"><strong>Инструменты</strong><small>Традиционные музыкальные инструменты</small></span></a><a class="galleryCard galleryCard4" href="image-archive.html?category=lab" aria-label="Архив — история лаборатории в фотографиях"><span class="galleryCopy"><strong>Архив</strong><small>История лаборатории в фотографиях</small></span></a></div></section>
   </div>
 </main>
 <footer class="footer" id="contacts">
@@ -894,27 +773,14 @@ body { overflow-x:hidden; }
       <p class="footerAddress">Якутск, Республика Саха (Якутия)<br><br><a href="tel:+74112000000">+7 (4112) 00-00-00</a><br><a href="mailto:info@ethnomusic-lab.ru">info@ethnomusic-lab.ru</a></p>
       <p class="footerCopy">© 2026 Лаборатория. Все права защищены.</p>
     </div>
-    <nav class="footerNav" aria-label="Навигация в подвале"><a href="#top">Главная</a><a href="#map">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей музыкальных инструментов</a><a href="#science">Исследования</a><a href="#sheykin">Ю. И. Шейкин</a><a href="#gallery">Фотогалерея</a></nav>
+    <nav class="footerNav" aria-label="Навигация в подвале"><a href="#top">Главная</a><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей музыкальных инструментов</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
     <div><p class="footerSocialTitle">Мы в соцсетях:</p><div class="footerSocials"><a class="footerSocial" href="#" aria-label="Telegram">TG</a><a class="footerSocial" href="#" aria-label="Яндекс Дзен">Я</a><a class="footerSocial" href="#" aria-label="ВКонтакте">VK</a></div></div>
   </div>
 </footer>
 <script>
-const menuToggle=document.getElementById('menuToggle');
-const mobileNav=document.getElementById('mobile-navigation');
-function setMenu(open){menuToggle.classList.toggle('isOpen',open);mobileNav.classList.toggle('isOpen',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')}
-menuToggle.addEventListener('click',()=>setMenu(!mobileNav.classList.contains('isOpen')));
-mobileNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
-const groups = [
-  {id:'ugric',label:'Югорские народы',short:'Югорские',color:'#ff6800',title:'Югорские народы',subtitle:'Народы Сибири',stats:['—','—','—'],points:[[111.6,93.4],[150.4,141],[150.4,207.7],[72.8,213.5],[122,244.7],[207.7,298],[160.8,318.1]]},
-  {id:'samoyedic',label:'Северо-самодийские народы',short:'Самодийские',color:'#ffc000',title:'Нганасаны',subtitle:'Самодийский народ в Сибири',stats:[32,100,15],points:[[122,8.5],[218.1,93.4],[382.6,93.4],[444.3,93.4],[336.4,117.9],[228.1,153.5],[218.1,232.2]]},
-  {id:'ket-selkup',label:'Кето-селькупские народы Енисея',short:'Кето-селькупские',color:'#f4ff00',title:'Кето-селькупские народы',subtitle:'Народы Енисея',stats:['—','—','—'],points:[[346.4,153.5],[288.3,207.7],[308.7,252.2],[298.3,305.6],[238.4,342.5],[312.3,452.4]]},
-  {id:'tungusic-siberia',label:'Тунгусские народы Сибири',short:'Тунгусские',color:'#baff00',title:'Тунгусские народы',subtitle:'Народы Сибири',stats:['—','—','—'],points:[[862,230],[402.9,281.1],[1003.6,283.4],[785.5,286.9],[840.9,313.6],[881.6,389.2],[595.9,464.9],[478.7,507.1],[708.6,507.1],[815.8,601.4]]},
-  {id:'tungus-manchu',label:'Тунгусо-маньчжурские народы Приамурья и Сахалина',short:'Тунгусо-маньчжурские',color:'#18eb00',title:'Тунгусо-маньчжурские народы',subtitle:'Приамурье и Сахалин',stats:['—','—','—'],points:[[160.8,384.8],[170.8,429.3],[184.8,494.7],[318.6,547.2],[147.9,559.2],[963.7,589.4],[876.8,637],[819.5,672.6],[898.2,697.1],[836.1,714.9]]},
-  {id:'paleo-se',label:'Палеоазиатские народы юго-востока Сибири',short:'Палеоазиатские · ЮВ',color:'#00e0cb',title:'Палеоазиатские народы',subtitle:'Юго-восток Сибири',stats:['—','—','—'],points:[[930.4,520.5],[866.8,571.6],[984,672.6]]},
-  {id:'north-turkic',label:'Северотюркские народы Сибири',short:'Северотюркские',color:'#1600ee',title:'Северотюркские народы',subtitle:'Народы Сибири',stats:['—','—','—'],points:[[452.8,129],[571.8,200.2],[728.9,295.8],[626.5,329.2],[692,372.3],[755.9,407.9]]},
-  {id:'paleo-ne',label:'Палеоазиатские народы северо-востока Сибири',short:'Палеоазиатские · СВ',color:'#d000ec',title:'Палеоазиатские народы',subtitle:'Северо-восток Сибири',stats:['—','—','—'],points:[[1149.6,54.3],[1054.2,117.9],[877.9,169.9],[1079.4,189.1],[1120,213.5],[923,238],[1099.7,255.8],[1127.4,286.9],[1044.2,316.7],[1120,360.3],[1054.2,383.5],[1137.4,416.8],[1059,441.3],[1130,496]]}
-];
-let active='samoyedic';
+const groups = window.portalEthnosGroups;
+const requestedGroup = new URLSearchParams(location.search).get("ethnos");
+let active = groups.some(group => group.id === requestedGroup) ? requestedGroup : "samoyedic";
 const NS='http://www.w3.org/2000/svg';
 const legend=document.getElementById('mapLegend'), svg=document.getElementById('mapOverlay');
 function renderMap(){
@@ -926,7 +792,7 @@ function renderMap(){
       const dot=document.createElementNS(NS,'circle'); const on=g.id===active; dot.setAttribute('cx',cx); dot.setAttribute('cy',cy); dot.setAttribute('r',on?'7.5':'6'); dot.setAttribute('class','mapPoint'+(on?' isActive':'')); dot.setAttribute('fill',on?g.color:'#a8a8a8'); dot.setAttribute('opacity',on?'1':'0.22'); svg.appendChild(dot);
     });
   });
-  const g=groups.find(x=>x.id===active); const card=document.getElementById('peopleCard'); card.style.setProperty('--group-color',g.color); document.getElementById('cardTitle').textContent=g.title; document.getElementById('cardSubtitle').textContent=g.subtitle; document.getElementById('cardPhotos').textContent=g.stats[0]; document.getElementById('cardAudio').textContent=g.stats[1]; document.getElementById('cardPubs').textContent=g.stats[2];
+  const g=groups.find(x=>x.id===active); document.getElementById('peopleDetails').href='ethnoses.html?group='+encodeURIComponent(g.id); const card=document.getElementById('peopleCard'); card.style.setProperty('--group-color',g.color); document.getElementById('cardTitle').textContent=g.title; document.getElementById('cardSubtitle').textContent=g.subtitle; document.getElementById('cardPhotos').textContent=g.stats[0]; document.getElementById('cardAudio').textContent=g.stats[1]; document.getElementById('cardPubs').textContent=g.stats[2];
 }
 function setActive(id){ if(active===id) return; active=id; renderMap(); }
 renderMap();
