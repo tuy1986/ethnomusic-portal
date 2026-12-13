@@ -1,0 +1,195 @@
+.phonogram-page {
+  padding-block: 22px 84px;
+}
+
+.phonogram-back {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--catalog-muted);
+  font-size: 14px;
+}
+
+.phonogram-hero {
+  display: grid;
+  grid-template-columns: minmax(200px, 27.7%) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.phonogram-hero:has(.phonogram-equalizer[hidden]) {
+  display: block;
+}
+
+.phonogram-equalizer {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #dee2ee;
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 10% 83%, #b5f1e9 0, transparent 58%),
+    radial-gradient(ellipse at 86% 16%, #e3c5fa 0, transparent 58%),
+    #f1f4ff;
+}
+
+.phonogram-wave {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, .32vw, 5px);
+  width: 86%;
+  height: 48%;
+}
+
+.phonogram-wave::before {
+  position: absolute;
+  z-index: -1;
+  inset: 50% 0 auto;
+  border-top: 1px solid #8b81c84d;
+  content: "";
+}
+
+.phonogram-wave i {
+  flex: 1 1 0;
+  height: var(--bar-height);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6159bd, #567cbf 50%, #008888);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phonogram-equalizer.is-playing .phonogram-wave i {
+    animation: phonogram-wave-motion var(--bar-period) ease-in-out var(--bar-phase) infinite alternate;
+  }
+}
+
+@keyframes phonogram-wave-motion {
+  from { transform: scaleY(.47); }
+  to { transform: scaleY(1.32); }
+}
+
+.phonogram-intro h1 {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(30px, 4vw, 57px);
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  overflow-wrap: anywhere;
+}
+
+.phonogram-tags {
+  margin-bottom: 12px;
+  color: var(--catalog-muted);
+  font-size: 13px;
+}
+
+.phonogram-performer {
+  display: inline-block;
+  margin-top: 18px;
+  color: #2354a0;
+  font-size: 18px;
+}
+
+.phonogram-caption {
+  margin: 18px 0 0;
+  color: var(--catalog-muted);
+  font-size: 15px;
+}
+
+.phonogram-audio-note {
+  margin: 22px 0 0;
+  color: var(--catalog-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.phonogram-player {
+  width: min(100%, 590px);
+  margin-top: 29px;
+  padding: 12px 18px;
+  border: 1px solid #dcd9ee;
+  border-radius: 20px;
+  background: linear-gradient(100deg, #e5f4f5, #f3ebff);
+}
+
+.phonogram-player audio {
+  display: block;
+  width: 100%;
+}
+
+.phonogram-details, .phonogram-related {
+  margin-top: clamp(40px, 5.5vw, 80px);
+}
+
+.phonogram-page h2 {
+  margin: 0 0 20px;
+  color: var(--catalog-text);
+  font-size: clamp(22px, 2.3vw, 32px);
+  letter-spacing: -.035em;
+}
+
+.phonogram-details dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 0;
+}
+
+.phonogram-details dl > div {
+  min-width: 0;
+  padding: 19px 0;
+  border-top: 1px solid var(--catalog-line);
+}
+
+.phonogram-details dt {
+  margin-bottom: 6px;
+  color: var(--catalog-muted);
+  font-size: 13px;
+}
+
+.phonogram-details dd {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.phonogram-related ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phonogram-related li {
+  padding: 17px 20px;
+  border-radius: 13px;
+  background: var(--catalog-panel);
+}
+
+.phonogram-related a {
+  font-weight: 640;
+}
+
+.phonogram-related small {
+  display: block;
+  margin-top: 6px;
+  color: var(--catalog-muted);
+}
+
+.phonogram-page a:is(:hover, :focus-visible) {
+  color: #006b77;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .phonogram-page { padding-bottom: 55px; }
+  .phonogram-hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .phonogram-equalizer { width: min(100%, 320px); aspect-ratio: 4 / 3; }
+  .phonogram-details dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+}

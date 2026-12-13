@@ -1,0 +1,844 @@
+{
+  "groups": [
+    {
+      "id": "type",
+      "label": "Тип материала",
+      "terms": {
+        "article": {
+          "label": "Научные статьи"
+        },
+        "book": {
+          "label": "Книги и монографии"
+        },
+        "anthology": {
+          "label": "Научные сборники"
+        },
+        "thesis": {
+          "label": "Диссертации"
+        },
+        "conference": {
+          "label": "Материалы конференций"
+        },
+        "expedition": {
+          "label": "Экспедиции"
+        },
+        "report": {
+          "label": "Научные отчёты"
+        },
+        "manuscript": {
+          "label": "Архивные документы и рукописи"
+        },
+        "photo": {
+          "label": "Фотографии"
+        },
+        "audio": {
+          "label": "Аудиозаписи"
+        },
+        "video": {
+          "label": "Видеоматериалы"
+        },
+        "map": {
+          "label": "Карты"
+        },
+        "model": {
+          "label": "3D-модели и цифровые объекты"
+        }
+      }
+    },
+    {
+      "id": "discipline",
+      "label": "Научное направление",
+      "terms": {
+        "musicology": {
+          "label": "Искусствоведение"
+        },
+        "ethnography": {
+          "label": "Этнография"
+        },
+        "culture": {
+          "label": "Культурология"
+        }
+      }
+    },
+    {
+      "id": "subject",
+      "label": "Тематика",
+      "terms": {
+        "music": {
+          "label": "Музыкальная культура"
+        },
+        "fieldwork": {
+          "label": "Полевые исследования"
+        },
+        "folklore": {
+          "label": "Фольклор"
+        },
+        "instruments": {
+          "label": "Музыкальные инструменты"
+        }
+      }
+    },
+    {
+      "id": "author",
+      "label": "Автор / исследователь",
+      "terms": {
+        "sheykin": {
+          "label": "Юрий Ильич Шейкин",
+          "image": "public/sheykin-archive.jpg",
+          "description": "Доктор искусствоведения, профессор, исследователь музыкальных культур народов Сибири и Дальнего Востока.",
+          "links": [
+            {
+              "label": "Ю. И. Шейкин на портале",
+              "url": "portal-prototype.html#sheykin"
+            }
+          ]
+        },
+        "sample-author": {
+          "label": "Исследователь учебной коллекции",
+          "demo": true,
+          "description": "Демонстрационный профиль для проверки авторского указателя."
+        }
+      }
+    },
+    {
+      "id": "region",
+      "label": "Регион",
+      "terms": {
+        "siberia": {
+          "label": "Сибирь"
+        },
+        "yakutia": {
+          "label": "Республика Саха (Якутия)",
+          "parent": "siberia"
+        },
+        "chukotka": {
+          "label": "Чукотский автономный округ"
+        },
+        "taimyr": {
+          "label": "Таймыр",
+          "parent": "siberia"
+        }
+      }
+    },
+    {
+      "id": "location",
+      "label": "Населённый пункт",
+      "terms": {
+        "yakutsk": {
+          "label": "Якутск",
+          "latitude": 62.035,
+          "longitude": 129.675
+        },
+        "anadyr": {
+          "label": "Анадырь",
+          "latitude": 64.733,
+          "longitude": 177.517
+        },
+        "dudinka": {
+          "label": "Дудинка",
+          "latitude": 69.406,
+          "longitude": 86.177
+        },
+        "egvekinot": {
+          "label": "Эгвекинот",
+          "latitude": 66.322,
+          "longitude": 179.121
+        }
+      }
+    },
+    {
+      "id": "people",
+      "label": "Народ",
+      "terms": {
+        "evenki": {
+          "label": "Эвенки"
+        },
+        "sakha": {
+          "label": "Саха"
+        },
+        "chukchi": {
+          "label": "Чукчи"
+        }
+      }
+    },
+    {
+      "id": "language",
+      "label": "Язык",
+      "terms": {
+        "ru": {
+          "label": "Русский"
+        },
+        "sah": {
+          "label": "Якутский"
+        }
+      }
+    },
+    {
+      "id": "expedition",
+      "label": "Экспедиция",
+      "terms": {
+        "evenki-2014": {
+          "label": "Полевые записи эвенкийской традиции, 2014",
+          "material": "evenki-2014"
+        },
+        "sample-chukotka": {
+          "label": "Демонстрационная экспедиция по Чукотке",
+          "material": "sample-chukotka",
+          "demo": true
+        }
+      }
+    },
+    {
+      "id": "organization",
+      "label": "Организация",
+      "terms": {
+        "lab": {
+          "label": "Лаборатория этномузыковедения им. Ю. И. Шейкина"
+        }
+      }
+    },
+    {
+      "id": "collection",
+      "label": "Коллекция",
+      "terms": {
+        "musical-culture": {
+          "label": "Музыкальные культуры Сибири",
+          "description": "Публикации, полевые записи и цифровые материалы о музыкальных культурах Сибири."
+        },
+        "sample": {
+          "label": "Учебная коллекция",
+          "demo": true,
+          "description": "Демонстрационные записи для проверки поиска и фильтрации."
+        }
+      }
+    },
+    {
+      "id": "format",
+      "label": "Формат",
+      "terms": {
+        "jpeg": {
+          "label": "JPEG"
+        },
+        "svg": {
+          "label": "SVG"
+        },
+        "glb": {
+          "label": "GLB"
+        },
+        "mp3": {
+          "label": "MP3"
+        }
+      }
+    },
+    {
+      "id": "access",
+      "label": "Доступность",
+      "terms": {
+        "full": {
+          "label": "Полный материал"
+        },
+        "description": {
+          "label": "Аннотация"
+        },
+        "restricted": {
+          "label": "Ограниченный доступ"
+        }
+      }
+    },
+    {
+      "id": "keyword",
+      "label": "Ключевые слова",
+      "terms": {
+        "siberia": {
+          "label": "Сибирь"
+        },
+        "songs": {
+          "label": "Песенная традиция"
+        },
+        "diary": {
+          "label": "Полевой дневник"
+        }
+      }
+    },
+    {
+      "id": "publisher",
+      "label": "Издательство",
+      "terms": {
+        "sample-press": {
+          "label": "Учебное издательство"
+        }
+      }
+    },
+    {
+      "id": "isbn",
+      "label": "ISBN",
+      "terms": {
+        "demo": {
+          "label": "Демонстрационный ISBN"
+        }
+      }
+    },
+    {
+      "id": "journal",
+      "label": "Журнал",
+      "terms": {
+        "sample-journal": {
+          "label": "Учебный научный журнал"
+        }
+      }
+    },
+    {
+      "id": "doi",
+      "label": "DOI",
+      "terms": {
+        "demo": {
+          "label": "Демонстрационный DOI"
+        }
+      }
+    },
+    {
+      "id": "leader",
+      "label": "Руководитель экспедиции",
+      "terms": {
+        "sample-author": {
+          "label": "Исследователь учебной коллекции"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "sheykin-musical-cultures",
+      "title": "История музыкальной культуры народов Сибири",
+      "description": "Работа Ю. И. Шейкина о музыкальной культуре народов Сибири.",
+      "year": null,
+      "facets": {
+        "type": [
+          "book"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sheykin"
+        ],
+        "discipline": [
+          "musicology"
+        ],
+        "subject": [
+          "music"
+        ],
+        "region": [
+          "siberia"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "musical-culture"
+        ],
+        "keyword": [
+          "siberia"
+        ]
+      },
+      "image": "public/portal/science-card-book.png"
+    },
+    {
+      "id": "evenki-2014",
+      "title": "Полевые записи эвенкийской традиции",
+      "description": "Экспедиционная коллекция фонограммархива. Песни, звукоподражания и танцевальные формы, представленные в архиве.",
+      "year": 2014,
+      "facets": {
+        "type": [
+          "expedition"
+        ],
+        "access": [
+          "description"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "subject": [
+          "fieldwork",
+          "folklore"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "people": [
+          "evenki"
+        ],
+        "expedition": [
+          "evenki-2014"
+        ],
+        "organization": [
+          "lab"
+        ],
+        "collection": [
+          "musical-culture"
+        ]
+      },
+      "links": [
+        {
+          "label": "Карточка коллекции в фонограммархиве",
+          "url": "expedition.html"
+        }
+      ]
+    },
+    {
+      "id": "grandmother-audio",
+      "title": "Эбэм ырыата (Песня бабушки)",
+      "description": "Полевая запись из электронного фонограммархива.",
+      "year": 2014,
+      "facets": {
+        "type": [
+          "audio"
+        ],
+        "access": [
+          "description"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "people": [
+          "evenki"
+        ],
+        "expedition": [
+          "evenki-2014"
+        ],
+        "subject": [
+          "folklore"
+        ],
+        "collection": [
+          "musical-culture"
+        ],
+        "format": [
+          "mp3"
+        ],
+        "keyword": [
+          "songs"
+        ]
+      },
+      "links": [
+        {
+          "label": "Карточка фонограммы и плеер",
+          "url": "phonogram.html?record=grandmother-song"
+        }
+      ]
+    },
+    {
+      "id": "siberia-map",
+      "title": "Контурная карта Сибири",
+      "description": "Картографическая иллюстрация из основного портала.",
+      "year": null,
+      "facets": {
+        "type": [
+          "map"
+        ],
+        "access": [
+          "full"
+        ],
+        "region": [
+          "siberia"
+        ],
+        "collection": [
+          "musical-culture"
+        ],
+        "format": [
+          "svg"
+        ]
+      },
+      "image": "public/map-outline.svg",
+      "files": [
+        {
+          "path": "public/map-outline.svg",
+          "label": "Карта в SVG",
+          "format": "svg",
+          "download": true
+        }
+      ]
+    },
+    {
+      "id": "sheykin-portrait",
+      "title": "Портрет Юрия Ильича Шейкина",
+      "description": "Фотография, представленная на странице научной школы портала.",
+      "year": null,
+      "facets": {
+        "type": [
+          "photo"
+        ],
+        "access": [
+          "full"
+        ],
+        "collection": [
+          "musical-culture"
+        ],
+        "format": [
+          "jpeg"
+        ]
+      },
+      "image": "public/sheykin-archive.jpg",
+      "files": [
+        {
+          "path": "public/sheykin-archive.jpg",
+          "label": "Открыть изображение",
+          "format": "jpeg"
+        }
+      ]
+    },
+    {
+      "id": "museum-model",
+      "title": "Цифровая модель инструмента",
+      "description": "Модель, представленная на главной странице музея музыкальных инструментов.",
+      "year": null,
+      "facets": {
+        "type": [
+          "model"
+        ],
+        "access": [
+          "full"
+        ],
+        "subject": [
+          "instruments"
+        ],
+        "format": [
+          "glb"
+        ],
+        "collection": [
+          "musical-culture"
+        ]
+      },
+      "files": [
+        {
+          "path": "public/museum/hero-instrument.glb",
+          "label": "Открыть файл модели",
+          "format": "glb"
+        }
+      ],
+      "links": [
+        {
+          "label": "Посмотреть 3D-модель в музее",
+          "url": "museum-prototype.html"
+        }
+      ]
+    },
+    {
+      "id": "sample-chukotka",
+      "title": "Экспедиционный маршрут по Чукотке",
+      "description": "Учебный пример маршрута экспедиции. Точки на карте относятся к демонстрационным материалам.",
+      "year": 2021,
+      "facets": {
+        "type": [
+          "expedition"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "leader": [
+          "sample-author"
+        ],
+        "region": [
+          "chukotka"
+        ],
+        "location": [
+          "anadyr",
+          "egvekinot"
+        ],
+        "expedition": [
+          "sample-chukotka"
+        ],
+        "subject": [
+          "fieldwork"
+        ],
+        "collection": [
+          "sample"
+        ]
+      },
+      "demo": true,
+      "route": [
+        "anadyr",
+        "egvekinot"
+      ],
+      "period": "2021"
+    },
+    {
+      "id": "sample-article",
+      "title": "Песенная традиция в полевых исследованиях",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 2024,
+      "facets": {
+        "type": [
+          "article"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "folklore"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "location": [
+          "yakutsk"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ],
+        "journal": [
+          "sample-journal"
+        ],
+        "doi": [
+          "demo"
+        ]
+      },
+      "demo": true
+    },
+    {
+      "id": "sample-anthology",
+      "title": "Материалы по музыкальному фольклору",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 2019,
+      "facets": {
+        "type": [
+          "anthology"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "folklore"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "location": [
+          "yakutsk"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ],
+        "publisher": [
+          "sample-press"
+        ],
+        "isbn": [
+          "demo"
+        ]
+      },
+      "demo": true
+    },
+    {
+      "id": "sample-thesis",
+      "title": "Традиционная музыка и устная передача",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 2012,
+      "facets": {
+        "type": [
+          "thesis"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "folklore"
+        ],
+        "discipline": [
+          "culture"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "location": [
+          "yakutsk"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ]
+      },
+      "demo": true
+    },
+    {
+      "id": "sample-conference",
+      "title": "Цифровые методы в этнографическом архиве",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 2025,
+      "facets": {
+        "type": [
+          "conference"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "fieldwork"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "location": [
+          "yakutsk"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ]
+      },
+      "demo": true
+    },
+    {
+      "id": "sample-report",
+      "title": "Отчёт о полевых наблюдениях",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 2021,
+      "facets": {
+        "type": [
+          "report"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "fieldwork"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "region": [
+          "chukotka"
+        ],
+        "location": [
+          "anadyr"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ],
+        "expedition": [
+          "sample-chukotka"
+        ],
+        "keyword": [
+          "diary"
+        ]
+      },
+      "demo": true
+    },
+    {
+      "id": "sample-diary",
+      "title": "Фрагмент полевого дневника",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 1987,
+      "facets": {
+        "type": [
+          "manuscript"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "fieldwork"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "region": [
+          "chukotka"
+        ],
+        "location": [
+          "anadyr"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ],
+        "expedition": [
+          "sample-chukotka"
+        ],
+        "keyword": [
+          "diary"
+        ]
+      },
+      "demo": true
+    },
+    {
+      "id": "sample-video",
+      "title": "Документирование исполнительской традиции",
+      "description": "Демонстрационная карточка. Библиографические данные и файлы будут добавлены при наполнении каталога.",
+      "year": 2023,
+      "facets": {
+        "type": [
+          "video"
+        ],
+        "access": [
+          "description"
+        ],
+        "author": [
+          "sample-author"
+        ],
+        "subject": [
+          "folklore"
+        ],
+        "discipline": [
+          "ethnography"
+        ],
+        "region": [
+          "yakutia"
+        ],
+        "location": [
+          "yakutsk"
+        ],
+        "language": [
+          "ru"
+        ],
+        "collection": [
+          "sample"
+        ]
+      },
+      "demo": true
+    }
+  ]
+}

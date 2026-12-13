@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Фотографии исполнителей, музыкальных инструментов и материалы лаборатории.">
+  <title>Архив изображений — Лаборатория этномузыковедения</title>
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="portal-footer.css">
+  <link rel="stylesheet" href="portal-shell.css?v=sections">
+  <link rel="stylesheet" href="science.css?v=covers">
+  <link rel="stylesheet" href="portal-sections.css">
+  <script src="portal-shell.js" defer></script>
+
+  <script src="image-archive.js" defer></script>
+</head>
+<body class="science-page science-portal">
+  <div class="siteVideoBackground" aria-hidden="true"><div class="siteVideoShade"></div></div>
+  <header class="siteHeader">
+  <div class="pageWidth headerInner">
+    <a class="brand" href="portal-prototype.html"><span class="brandMark"><img src="public/logo.png" alt=""></span><span class="brandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><small>Цифровой архив исследовательской коллекции</small></span></a>
+    <nav class="desktopNav"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html" class="isActive" aria-current="page">Архив изображений</a></nav>
+    <button class="menuToggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    <nav class="mobileNav" id="mobile-navigation" aria-label="Мобильная навигация"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html" class="isActive" aria-current="page">Архив изображений</a></nav>
+  </div>
+</header>
+  <main class="science-width">
+    <nav class="science-breadcrumb" aria-label="Хлебные крошки"><a href="portal-prototype.html">Главная</a><span>Архив изображений</span></nav>
+    <section class="science-intro portal-section-intro"><h1>Архив изображений</h1><p>Фотографии исполнителей, музыкальных инструментов и материалы лаборатории.</p></section>
+    <section class="portal-section-panel">
+      <form class="portal-section-search" id="image-search" role="search">
+        <label for="image-query">Поиск по архиву</label>
+        <input type="search" id="image-query" placeholder="Имя, инструмент или сюжет…">
+      </form>
+      <div class="portal-section-tabs" id="image-categories" role="group" aria-label="Категории изображений"></div>
+      <p id="image-count" role="status"></p>
+      <div id="image-grid" class="image-archive-grid"></div>
+    </section>
+    <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title">
+      <div class="image-viewer-heading"><h2 id="image-viewer-title"></h2><form method="dialog"><button class="science-secondary" aria-label="Закрыть просмотр">Закрыть</button></form></div>
+      <figure><img id="image-viewer-photo" alt=""><figcaption id="image-viewer-caption"></figcaption></figure>
+      <div class="image-viewer-controls"><button type="button" class="science-secondary" id="image-prev">← Предыдущее</button><a id="image-original" target="_blank" rel="noopener">Открыть оригинал</a><button type="button" class="science-secondary" id="image-next">Следующее →</button></div>
+    </dialog>
+  </main>
+  <footer class="footer" id="contacts">
+  <div class="science-width footerInner">
+    <div class="footerBrand">
+      <a class="footerBrandLink" href="portal-prototype.html">
+        <span class="footerBrandMark"><img src="public/logo.png" alt=""></span>
+        <span class="footerBrandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><span>Цифровой архив исследовательской коллекции</span></span>
+      </a>
+      <p class="footerAddress">Якутск, Республика Саха (Якутия)</p>
+      <p class="footerCopy">© 2026 Лаборатория. Все права защищены.</p>
+    </div>
+    <nav class="footerNav" aria-label="Навигация в подвале"><a href="portal-prototype.html">Главная</a><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей музыкальных инструментов</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
+  </div>
+</footer>
+</body>
+</html>

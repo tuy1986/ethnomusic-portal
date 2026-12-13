@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Управление научным каталогом</title>
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="science.css">
+  <script src="science-admin.js" defer></script>
+</head>
+<body class="science-page">
+  <main class="science-width">
+    <nav class="science-breadcrumb" aria-label="Хлебные крошки"><a href="science.html">Научный каталог</a><span>Управление</span></nav>
+    <h1>Управление каталогом</h1>
+    <form class="science-admin-form" id="science-login">
+      <label>Ключ администратора<input type="password" name="key" required autocomplete="off"></label>
+      <button class="science-primary">Открыть управление</button>
+    </form>
+    <p id="science-admin-status" role="status"></p>
+    <div id="science-editor" hidden>
+      <section class="science-detail-section">
+        <h2>Материалы</h2>
+        <form class="science-admin-form" id="science-material-form">
+          <label>Загрузить запись<select name="existing"></select></label>
+          <label>Постоянный идентификатор<input name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+          <label>Название<input name="title" required></label>
+          <label>Аннотация<textarea name="description" rows="3"></textarea></label>
+          <label>Год<input name="year" type="number" min="1" max="9999"></label>
+          <label>Статус<select name="status"><option value="draft">Черновик</option><option value="published">Опубликован</option></select></label>
+          <label>Тип материала<select name="type" required></select></label>
+          <details><summary>Связи и дополнительные метаданные</summary>
+            <label>Связи со справочниками (JSON)<textarea name="facets" rows="8"></textarea></label>
+            <label>Дополнительные поля (JSON)<textarea name="extra" rows="8"></textarea></label>
+            <details><summary>Идентификаторы справочников</summary><pre id="science-admin-reference"></pre></details>
+          </details>
+          <button class="science-primary">Сохранить материал</button>
+        </form>
+      </section>
+      <section class="science-detail-section">
+        <h2>Справочники</h2>
+        <form class="science-admin-form" id="science-term-form">
+          <label>Справочник<select name="kind"></select></label>
+          <label>Загрузить значение<select name="existing"></select></label>
+          <label>Идентификатор<input name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+          <label>Название<input name="label" required></label>
+          <label>Дополнительные поля (JSON)<textarea name="extra" rows="6">{}</textarea></label>
+          <button class="science-primary">Сохранить значение</button>
+        </form>
+      </section>
+      <section class="science-detail-section">
+        <h2>Файлы и доступ</h2>
+        <form class="science-admin-form" id="science-file-form">
+          <label>Материал<select name="material" required></select></label>
+          <label>Файл<select name="existing"></select></label>
+          <label>Идентификатор файла<input name="id" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+          <label>Файл до 8 МБ<input name="file" type="file" accept=".pdf,.jpeg,.jpg,.png,.webp,.mp3,.ogg,.wav,.mp4,.glb,.txt"></label>
+          <label><span><input type="checkbox" name="restricted" checked> Ограничить доступ</span></label>
+          <label><span><input type="checkbox" name="downloadable"> Предлагать скачивание</span></label>
+          <button class="science-primary">Сохранить файл или изменить доступ</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

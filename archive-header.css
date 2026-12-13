@@ -1,0 +1,103 @@
+.archive-site-header {
+  --archive-header-ink: #1b1b1d;
+  --archive-header-muted: #505056;
+  --archive-header-hover: #006b77;
+  background: #fefefe;
+  border-bottom: 1px solid #ededf0;
+}
+
+.archive-site-header[data-archive-section="home"] {
+  --archive-header-ink: #fff;
+  --archive-header-muted: #d4d4d8;
+  --archive-header-hover: #78e1df;
+  background: #000;
+  border-bottom-color: #000;
+}
+
+.archive-site-header-inner,
+.archive-site-identity,
+.archive-site-brand,
+.archive-site-header nav {
+  display: flex;
+  align-items: center;
+}
+
+.archive-site-header-inner {
+  width: min(1344px, calc(100% - 96px));
+  min-height: 104px;
+  margin-inline: auto;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.archive-site-brand {
+  flex: none;
+  gap: 16px;
+  color: var(--archive-header-ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.archive-site-identity { gap: 16px; }
+
+.archive-site-return {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-right: 1px solid color-mix(in srgb, var(--archive-header-ink) 20%, transparent);
+  color: var(--archive-header-muted);
+}
+
+.archive-site-return svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.archive-site-header nav {
+  flex-wrap: wrap;
+  gap: 4px clamp(16px, 3.3vw, 52px);
+}
+
+.archive-site-header nav a {
+  padding-block: 8px 7px;
+  border-bottom: 1px solid transparent;
+  color: var(--archive-header-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.archive-site-header nav [aria-current] {
+  border-image: linear-gradient(90deg, #9867ff, #00c6ec) 1;
+}
+
+.archive-site-header :is(nav a, .archive-site-return):hover { color: var(--archive-header-hover); }
+
+.archive-site-header a:focus-visible {
+  outline: 2px solid #5354d2;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .archive-site-header-inner { width: calc(100% - 48px); }
+}
+
+@media (max-width: 760px) {
+  .archive-site-header-inner {
+    width: calc(100% - 32px);
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding-block: 14px;
+  }
+
+  .archive-site-header nav a { font-size: 12px; }
+  .archive-site-brand img { width: 42px; height: 42px; }
+}

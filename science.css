@@ -1,0 +1,278 @@
+.science-page {
+  --paper: #fdfcf9;
+  --soft: #f3f1eb;
+  --ink: #232927;
+  --muted: #515c56;
+  --accent: #22584d;
+  --line: #d8ddd5;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+}
+.science-width { width: min(1280px, calc(100% - 88px)); margin-inline: auto; }
+.science-page a:hover { color: var(--accent); }
+.science-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.science-page [hidden] { display: none !important; }
+.science-page main { padding-bottom: 80px; }
+.science-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px 23px; margin: 30px 0 20px; font-size: 13px; color: var(--muted); }
+.science-breadcrumb > * + *::before { content: "/"; margin-right: 12px; color: #68786f; }
+.science-breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
+.science-intro h1, .science-detail-head h1 { margin: 0; font: 500 clamp(38px, 6vw, 76px)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.science-intro > p { margin: 15px 0 23px; color: var(--muted); font-size: clamp(16px, 2vw, 20px); }
+#science-search { display: flex; max-width: 850px; }
+.science-page button, .science-page input, .science-page select, .science-page textarea { font: inherit; }
+.science-page button { cursor: pointer; }
+.science-page button:disabled { cursor: default; opacity: .55; }
+.science-page input:not([type="checkbox"]), .science-page select, .science-page textarea {
+  border: 1px solid #b6c0b6; border-radius: 3px; padding: 8px 11px; background: #fff; color: var(--ink); min-width: 0;
+}
+#science-search input { flex: 1; min-height: 49px; border-right: none; border-radius: 3px 0 0 3px; }
+.science-primary, .science-secondary { display: inline-block; border: 1px solid var(--accent); border-radius: 3px; padding: 8px 14px; white-space: nowrap; }
+.science-primary { color: #fff; background: var(--accent); }
+.science-page a.science-primary:hover { color: #fff; background: #193d35; }
+.science-secondary { color: var(--accent); background: transparent; }
+#science-search button { border-radius: 0 3px 3px 0; padding-inline: 25px; }
+#science-shortcuts { display: flex; flex-wrap: wrap; gap: 7px 21px; margin: 18px 0 34px; color: var(--accent); font-size: 14px; }
+#science-shortcuts a { text-decoration: underline; text-underline-offset: 4px; }
+.science-catalog-layout { display: grid; grid-template-columns: minmax(235px, 275px) minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); border-top: 1px solid var(--line); padding-top: 24px; }
+.science-filter-head, .science-results-head, .science-options { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.science-filter-head h2, .science-results-head h2 { margin: 0; font-size: 21px; }
+#science-reset { padding: 2px; background: none; border: 0; color: var(--accent); text-decoration: underline; }
+#science-years { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-block: 16px; }
+#science-years label { display: grid; gap: 4px; font-size: 13px; }
+#science-years button { grid-column: 1 / -1; justify-self: start; font-size: 13px; }
+.science-facet { border-top: 1px solid var(--line); padding-block: 12px; }
+.science-facet summary { cursor: pointer; font-weight: 650; }
+.science-facet input[type="search"] { width: 100%; margin-top: 9px; font-size: 14px; }
+.science-facet label { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; font-size: 14px; }
+.science-facet label[data-child] { padding-left: 15px; }
+.science-facet input[type="checkbox"] { accent-color: var(--accent); }
+.science-facet label small { margin-left: auto; color: var(--muted); }
+.science-facet .science-more { border: 0; background: none; text-decoration: underline; color: var(--accent); font-size: 13px; padding: 5px 0; }
+#science-views { display: flex; gap: 4px; }
+#science-views button, #science-pagination button { padding: 6px 10px; border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 3px; font-size: 14px; }
+#science-views button[aria-pressed="true"], #science-pagination [aria-current] { color: #fff; background: var(--accent); border-color: var(--accent); }
+#science-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; }
+#science-chips button { border: 1px solid #c5d3ca; background: #edf4ee; color: #214f45; padding: 4px 8px; border-radius: 3px; font-size: 13px; }
+.science-options { justify-content: flex-start; margin-block: 12px 5px; font-size: 13px; }
+.science-options select { margin-left: 4px; }
+#science-status { color: var(--muted); }
+.science-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 21px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.science-media { min-height: 112px; align-self: start; width: 100%; background: var(--soft); display: grid; place-items: center; overflow: hidden; }
+.science-media img { width: 100%; height: 132px; object-fit: contain; }
+.science-media-fallback { aspect-ratio: 4/5; background: linear-gradient(90deg, #e3e8dd 10%, #ccd6c7 10%, #ccd6c7 12%, #e8ebe2 12%); }
+.science-item h3 { margin: 3px 0 6px; font: 600 clamp(20px, 2.5vw, 28px)/1.15 Georgia, serif; overflow-wrap: anywhere; }
+.science-item h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.science-item p { margin: 5px 0; }
+.science-type, .science-meta, .science-keywords { font-size: 13px; color: var(--muted); }
+.science-type { color: var(--accent); font-weight: 700; }
+.science-demo { color: #77542f; }
+.science-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.science-grid .science-item { display: block; border: 1px solid var(--line); padding: 12px; }
+.science-grid .science-media { aspect-ratio: 4/3; margin-bottom: 13px; }
+.science-grid .science-media img { height: 100%; max-height: 200px; }
+#science-pagination { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 21px; }
+#science-open-filters { display: none; }
+#science-filter-dialog { width: min(100%, 420px); height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border: 0; padding: 20px; background: var(--paper); color: var(--ink); }
+#science-filter-dialog::backdrop { background: #15271f88; }
+#science-filter-dialog > form { position: sticky; bottom: 0; background: var(--paper); padding-top: 12px; }
+.science-map { position: relative; aspect-ratio: 1200/560; background: #e8edf1 url("public/science/siberia-basemap.webp") center/100% 100%; margin-top: 16px; }
+.science-map button { position: absolute; z-index: 1; transform: translate(-50%,-50%); min-width: 27px; height: 27px; padding: 0 5px; border: 1px solid white; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; }
+.science-map-legend { margin: 8px 0; font-size: 13px; color: var(--muted); }
+.science-map-legend button { border: 0; padding: 4px 10px 4px 0; background: none; color: var(--accent); text-decoration: underline; }
+.science-map-route { position: absolute; height: 2px; background: #8d583d; transform-origin: left center; pointer-events: none; }
+.science-detail-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 270px); gap: 30px; align-items: start; margin: 30px 0; }
+.science-detail-head h1 { font-size: clamp(36px, 5vw, 67px); }
+.science-detail-head .science-media img { height: auto; max-height: 340px; }
+.science-detail-head p { max-width: 70ch; }
+.science-detail-section { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.science-detail-section h2 { margin-top: 0; font: 600 30px/1.15 Georgia,serif; }
+.science-detail-section > :is(p,blockquote) { max-width: 76ch; margin-inline: 0; }
+.science-detail-section a { text-decoration: underline; text-underline-offset: 3px; }
+.science-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 25px; margin-block: 18px; }
+.science-facts dt { color: var(--muted); font-size: 13px; }
+.science-facts dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.science-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.science-file { margin-block: 15px; }
+.science-file img, .science-file video, .science-file audio { max-width: 100%; }
+.science-file iframe { width: 100%; min-height: 65vh; border: 1px solid var(--line); }
+.science-footer-wrap, .science-page > .footer { background-color: #19372f; }
+.science-admin-form { display: grid; max-width: 760px; gap: 13px; margin-bottom: 30px; }
+.science-admin-form label { display: grid; gap: 4px; }
+@media(max-width: 880px) {
+  .science-width { width: calc(100% - 44px); }
+  .science-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 720px) {
+  .science-width { width: calc(100% - 32px); }
+  .science-catalog-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  #science-open-filters { display: block; justify-self: start; }
+  #science-filter-slot { display: none; }
+  .science-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 460px) {
+  .science-item { grid-template-columns: 66px minmax(0,1fr); gap: 12px; }
+  .science-media { min-height: 80px; }
+  .science-media img { height: 84px; }
+  .science-grid { grid-template-columns: minmax(0,1fr); }
+  .science-detail-head { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .science-detail-head .science-media { max-width: 220px; }
+  #science-search button { padding-inline: 13px; }
+}
+.science-detail-head.science-detail-text { grid-template-columns: 1fr; }
+.science-file details { margin-top: 8px; }
+.science-file summary { cursor: pointer; }
+.science-file model-viewer { display: block; width: 100%; min-height: clamp(270px, 50vh, 500px); background: var(--soft); }
+.science-page > .footer a:hover { color: #bfece2; }
+.science-admin-form pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(min-width: 861px) {
+  .science-page > .footer .footerInner { grid-template-columns: 1fr 1fr; }
+}
+
+.science-portal {
+  --paper: #f7f8fa;
+  --soft: #edf1f5;
+  --ink: #181818;
+  --muted: #535d69;
+  --accent: #46438f;
+  --line: #cbd4de;
+  --science-button-gradient: linear-gradient(105deg, #9c3974, #6149ad 48%, #087577);
+  background: #071321;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.science-portal .siteHeader { line-height: normal; }
+.science-portal .siteHeader a:hover { color: #fff; }
+.science-portal .mobileNav [aria-current] { color: #9beee6; }
+.science-portal .siteVideoShade {
+  background:
+    linear-gradient(180deg, rgba(5, 16, 31, .65), rgba(5, 16, 31, .39) 40%, rgba(5, 16, 31, .31)),
+    linear-gradient(90deg, rgba(5, 16, 31, .27), transparent 56%);
+}
+
+.science-portal .science-width {
+  width: min(calc(100% - 56px), 1440px);
+}
+
+.science-portal main {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--portal-header-height);
+}
+
+.science-portal .science-breadcrumb {
+  margin-top: 20px;
+  color: #f2f6fc;
+}
+
+.science-portal .science-breadcrumb > * + *::before,
+.science-portal .science-breadcrumb a:hover {
+  color: #9beee6;
+}
+
+.science-portal .science-intro {
+  padding: clamp(20px, 3vw, 44px) 0 12px;
+  color: #fff;
+}
+
+.science-portal :is(.science-intro h1, .science-detail-head h1, .science-item h3, .science-detail-section h2) {
+  font-family: inherit;
+  font-weight: 650;
+  letter-spacing: -.045em;
+}
+
+.science-portal .science-intro h1 {
+  font-size: clamp(39px, 6vw, 82px);
+  line-height: 1;
+}
+
+.science-portal .science-intro > p {
+  color: #edf2f8;
+  max-width: 65ch;
+}
+
+.science-portal #science-search input {
+  border: 1px solid transparent;
+  border-radius: 14px 0 0 14px;
+}
+
+.science-portal #science-search button { border-radius: 0 14px 14px 0; }
+.science-portal #science-shortcuts { color: #f3f7fc; }
+.science-portal #science-shortcuts a { text-decoration-color: #83dfd9; }
+.science-portal #science-shortcuts a:hover { color: #9beee6; }
+
+.science-portal .science-catalog-layout,
+.science-portal #science-detail {
+  padding: clamp(16px, 3vw, 42px);
+  border: 1px solid #e9f1f9;
+  border-radius: clamp(18px, 3vw, 32px);
+  background: rgba(248, 251, 254, .94);
+}
+
+.science-portal :is(.science-primary, .science-secondary, #science-views button, #science-pagination button, #science-chips button) {
+  border-radius: 12px;
+  font-weight: 650;
+}
+
+.science-portal :is(.science-primary, #science-views [aria-pressed="true"], #science-pagination [aria-current]) {
+  border-color: transparent;
+  background: var(--science-button-gradient);
+}
+
+.science-portal :is(.science-primary, .science-secondary):hover { filter: brightness(1.1); }
+.science-portal .science-secondary { border-color: #b6b7d6; background: #f4f4fd; }
+.science-portal a.science-primary:hover { background: var(--science-button-gradient); }
+
+.science-portal :is(.science-media, .science-grid .science-item) { border-radius: 16px; }
+.science-portal .science-media-fallback {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #354861;
+  background: linear-gradient(145deg, #304563, #111d32 78%);
+}
+
+.science-portal .science-media-fallback::before {
+  width: 56%;
+  height: 55%;
+  border: 1px solid #a6c2de;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #111d32, 6px 6px 0 #7895b5;
+  content: "";
+}
+
+.science-portal .science-media-fallback[data-material-type="expedition"]::before {
+  width: 170%;
+  height: 134%;
+  border: 0;
+  box-shadow: none;
+  transform: rotate(-25deg) translate(18%, 15%);
+  background: repeating-radial-gradient(ellipse at 52% 62%, transparent 0 8px, #92d6d3 9px 10px, transparent 11px 15px);
+}
+
+.science-portal .science-media-fallback[data-material-type="audio"]::before {
+  width: 68%;
+  height: 58%;
+  border: 0;
+  box-shadow: none;
+  background:
+    linear-gradient(#aedbd9, #aedbd9) 5% center / 9% 24% no-repeat,
+    linear-gradient(#aedbd9, #aedbd9) 28% center / 9% 58% no-repeat,
+    linear-gradient(#c8b5ef, #aedbd9) center / 9% 100% no-repeat,
+    linear-gradient(#c8b5ef, #c8b5ef) 72% center / 9% 66% no-repeat,
+    linear-gradient(#c8b5ef, #c8b5ef) 95% center / 9% 32% no-repeat;
+}
+
+.science-portal > .footer {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+}
+
+@media(max-width: 860px) {
+  .science-portal .science-width { width: min(calc(100% - 28px), 1440px); }
+}
+
+@media(max-width: 460px) {
+  .science-portal main { padding-bottom: 48px; }
+  .science-portal #science-views button { padding-inline: 8px; }
+}

@@ -1,0 +1,23 @@
+.footer { position:relative; overflow:hidden; color:#fff; border-top:1px solid rgba(224,241,246,.16); border-radius:38px 38px 0 0; padding:0; background:linear-gradient(110deg,rgba(8,22,37,.68),rgba(18,39,55,.58) 52%,rgba(7,29,43,.66)); backdrop-filter:blur(7px) saturate(.92); -webkit-backdrop-filter:blur(7px) saturate(.92); }
+.footer::before,.footer::after { content:none; }
+.footerInner { position:relative; z-index:1; min-height:430px; display:grid; grid-template-columns:1.25fr .7fr .7fr; align-items:start; gap:80px; padding-top:76px; padding-bottom:55px; color:rgba(239,247,249,.7); font-size:14px; }
+.footerInner::before,.footerInner::after { content:none; }
+.footerInner > * { position:relative; z-index:1; }
+.footerBrand { min-width:0; }
+.footerBrandLink { display:inline-flex; align-items:center; gap:14px; min-width:0; }
+.footerBrandMark { width:58px; height:58px; flex:0 0 58px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.92); box-shadow:0 8px 24px rgba(0,0,0,.12); }
+.footerBrandMark img { width:44px; height:44px; object-fit:contain; }
+.footerBrandText { display:flex; min-width:0; flex-direction:column; line-height:1.2; }
+.footerBrandText strong { max-width:390px; color:#fff; font-size:17px; font-weight:650; line-height:1.35; text-shadow:0 1px 12px rgba(4,16,28,.24); }
+.footerBrandText span { margin-top:5px; color:rgba(255,255,255,.64); font-size:13px; }
+.footerAddress { margin:42px 0 0; color:rgba(255,255,255,.7); font-size:14px; line-height:1.8; }
+.footerAddress a { color:rgba(255,255,255,.9); }
+.footerAddress a:hover,.footerNav a:hover { color:#89e9ea; }
+.footerCopy { margin-top:54px; color:rgba(255,255,255,.54); font-size:12px; text-transform:uppercase; }
+.footerNav { display:grid; align-content:start; gap:18px; font-size:14px; }
+.footerSocialTitle { margin:0 0 22px; color:rgba(255,255,255,.92); font-size:14px; }
+.footerSocials { display:flex; gap:14px; }
+.footerSocial { width:46px; height:46px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.34); border-radius:50%; color:#fff; font-size:15px; font-weight:800; transition:background .2s ease,border-color .2s ease; }
+.footerSocial:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.7); }
+@media (max-width:860px) { .footerInner { grid-template-columns:1fr 1fr; gap:48px; } .footerBrand { grid-column:1/-1; } }
+@media (max-width:560px) { .footer { padding:0; border-radius:26px 26px 0 0; } .footerInner { grid-template-columns:1fr; gap:44px; min-height:0; padding-top:58px; padding-bottom:46px; } .footerBrand { grid-column:auto; } .footerBrandMark { width:52px; height:52px; flex-basis:52px; } .footerBrandMark img { width:39px; height:39px; } .footerBrandText strong { font-size:15px; } .footerBrandText span { font-size:12px; } .footerCopy { margin-top:38px; } }

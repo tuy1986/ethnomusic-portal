@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Страница исполнителя в электронном фонограммархиве">
+  <title>Исполнитель — Фонограммархив</title>
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="archive-catalog.css?v=7">
+  <link rel="stylesheet" href="archive-performer.css">
+  <link rel="stylesheet" href="portal-footer.css">
+  <script src="archive-catalog-data.js?v=3" defer></script>
+  <script src="archive-performer.js?v=3" defer></script>
+  <script src="archive.js?v=performer-1" defer></script>
+  <link rel="stylesheet" href="archive-header.css?v=2">
+  <script src="archive-header.js?v=2" defer></script>
+</head>
+<body class="catalog-page" data-page="performer">
+  <header class="archive-site-header" id="top" data-archive-section="performers"></header>
+  <main class="catalog-width performer-profile">
+    <section class="performer-profile-hero" aria-labelledby="performer-name">
+      <div class="performer-profile-portrait" data-profile-portrait hidden></div>
+      <div class="performer-profile-info">
+        <h1 id="performer-name">Исполнитель</h1>
+        <p data-profile-summary hidden></p>
+        <p class="performer-biography" data-profile-bio hidden></p>
+        <div class="performer-actions" data-profile-actions hidden>
+          <button class="performer-cta" type="button" data-current-play hidden><span aria-hidden="true">▶</span> Прослушать отрывки</button>
+          <a class="performer-cta" data-profile-record-link href="#performer-records" hidden><span aria-hidden="true">↓</span> К списку записей</a>
+        </div>
+      </div>
+    </section>
+    <section class="performer-profile-records" id="performer-records" aria-label="Фонограммы" hidden>
+      <div class="catalog-table-container">
+        <table class="catalog-table performer-records-table">
+          <thead><tr><th scope="col">Песня</th><th scope="col">Экспедиция</th><th scope="col">Жанр</th><th scope="col">Дополнительные сведения</th></tr></thead>
+          <tbody data-profile-records></tbody>
+        </table>
+      </div>
+      <div class="performer-records-note">
+        <p data-profile-samples hidden></p>
+        <a data-profile-catalog href="phonogram-catalog.html" hidden>Смотреть в каталоге →</a>
+      </div>
+    </section>
+  </main>
+
+<footer class="footer" id="contacts">
+  <div class="catalog-width footerInner">
+    <div class="footerBrand">
+      <a class="footerBrandLink" href="portal-prototype.html">
+        <span class="footerBrandMark"><img src="public/logo.png" alt=""></span>
+        <span class="footerBrandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><span>Цифровой архив исследовательской коллекции</span></span>
+      </a>
+      <p class="footerAddress">Якутск, Республика Саха (Якутия)<br><br><a href="tel:+74112000000">+7 (4112) 00-00-00</a><br><a href="mailto:info@ethnomusic-lab.ru">info@ethnomusic-lab.ru</a></p>
+      <p class="footerCopy">© 2026 Лаборатория. Все права защищены.</p>
+    </div>
+    <nav class="footerNav" aria-label="Навигация в подвале"><a href="portal-prototype.html">Главная</a><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей музыкальных инструментов</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
+    <div><p class="footerSocialTitle">Мы в соцсетях:</p><div class="footerSocials"><a class="footerSocial" href="#" aria-label="Telegram">TG</a><a class="footerSocial" href="#" aria-label="Яндекс Дзен">Я</a><a class="footerSocial" href="#" aria-label="ВКонтакте">VK</a></div></div>
+  </div>
+</footer>
+</body>
+</html>
