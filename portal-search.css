@@ -12,7 +12,7 @@ nav a.portalSearch {
   transition: box-shadow .2s;
 }
 nav a.portalSearch::after { display: none; }
-nav a.portalSearch:is(:hover,:focus-visible), .searchAction a:is(:hover,:focus-visible) {
+nav a.portalSearch:is(:hover,:focus-visible) {
   box-shadow: 0 0 20px #50e7da66;
 }
 .portalSearch svg { flex: none; }
@@ -25,38 +25,34 @@ nav:is(.mobile-nav,.mobileNav) a.portalSearch { margin: 8px; }
   :is(.desktopNav,.desktop-nav) .portalSearch span { display: none; }
 }
 .searchPanel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
   margin-top: 16px;
   padding: clamp(22px, 3.5vw, 56px);
 }
-.searchBadge { color: #91efe4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
-.searchPanel h2 { margin: 12px 0; font-size: clamp(min(6.8vw, 26px), 3vw, 44px); line-height: 1.1; }
-.searchPanel p { margin: 0; max-width: 560px; color: #deebf5; line-height: 1.55; }
-.searchAction { display: grid; gap: 10px; text-align: center; flex: none; }
-.searchAction a { background: #aff9ec; color: #10243b; padding: 15px 24px; border-radius: 32px; font-weight: 650; }
-.searchAction svg { margin-left: 10px; vertical-align: middle; }
-.searchAction small { color: #e3f5ff; }
+.searchPanel h2 { overflow-wrap: anywhere; }
+.searchPanel p { margin: 12px 0 0; max-width: 560px; }
+.searchAction { display: grid; gap: 8px; flex: none; }
+.searchAction small { font-size: 12px; }
 @media (max-width: 800px) {
-  .searchPanel { flex-direction: column; align-items: stretch; border-radius: 20px; }
+  .searchPanel.sectionHeading.compact { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+@media (max-width: 370px) {
+  .searchPanel.sectionHeading.compact h2 { font-size: 7vw; }
 }
 
-.searchPanel::before {
+:is(.searchPanel, .audioPanel)::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: url("public/museum/notation-divider.svg") center / cover no-repeat;
+  background: url("public/museum/notation-divider.svg") center top / auto 220px no-repeat;
   filter: invert(1) grayscale(1) brightness(1.8);
-  opacity: .72;
+  opacity: .14;
   mask-image: linear-gradient(90deg, #0001 38%, #000 60%, #0002 80%);
 }
-.searchPanel > div { position: relative; }
 @media (max-width: 800px) {
-  .searchPanel::before {
+  :is(.searchPanel, .audioPanel)::before {
     background-size: auto 100px;
     background-position: 58% top;
     mask-image: linear-gradient(125deg, transparent 25%, black 60%);

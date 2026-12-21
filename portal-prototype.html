@@ -619,10 +619,9 @@ main,
 <style>
 .audioPanel { padding-inline:clamp(18px,3.2vw,46px); }
 .audioPanel, .searchPanel { position:relative; isolation:isolate; color:#f4f7f8; border:0; border-radius:var(--radius-lg); background:linear-gradient(105deg,rgba(8,20,35,.75),rgba(21,38,55,.63) 52%,rgba(9,31,45,.7)); box-shadow:0 24px 70px rgba(7,18,30,.18); backdrop-filter:blur(9px) saturate(.9); }
-.audioPanel::before { content:none; }
-.audioPanel .eyebrow.dark { color:rgba(235,245,247,.58); }
+:is(.audioPanel, .searchPanel) .eyebrow.dark { color:rgba(235,245,247,.58); }
 .audioPanel .trackTag { color:rgba(238,247,248,.66); border-color:rgba(226,243,245,.2); }
-.audioPanel .featuredTrack p { color:rgba(235,243,245,.58); }
+.audioPanel .featuredTrack p, .searchPanel p, .searchAction small { color:rgba(235,243,245,.58); }
 .audioPanel .time,.audioPanel .trackCopy small,.audioPanel .trackDuration { color:rgba(232,241,243,.5); }
 .audioPanel .trackList { border-color:rgba(229,242,244,.14); }
 .audioPanel .trackRow { color:#f3f6f7; border-color:rgba(229,242,244,.1); }
@@ -727,9 +726,9 @@ body { overflow-x:hidden; }
 <header class="siteHeader">
   <div class="pageWidth headerInner">
     <a class="brand" href="#top"><span class="brandMark"><img src="public/logo.png" alt=""></span><span class="brandText"><strong>Лаборатория этномузыковедения им. Ю. И. Шейкина</strong><small>Цифровой архив исследовательской коллекции</small></span></a>
-    <nav class="desktopNav"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
+    <nav class="desktopNav"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Фотоархив</a></nav>
     <button class="menuToggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Открыть меню"><span></span><span></span><span></span></button>
-    <nav class="mobileNav" id="mobile-navigation" aria-label="Мобильная навигация"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Архив изображений</a></nav>
+    <nav class="mobileNav" id="mobile-navigation" aria-label="Мобильная навигация"><a href="ethnoses.html">Этносы</a><a href="phonogram-archive.html">Фонограммархив</a><a href="museum-prototype.html">Музей</a><a href="science.html">Исследования</a><a href="scientific-school.html">Научная школа</a><a href="image-archive.html">Фотоархив</a></nav>
   </div>
 </header>
 <main>
@@ -747,14 +746,14 @@ body { overflow-x:hidden; }
         <div class="mapStats"><div><strong>20</strong><span>этносов</span></div><div><strong>170</strong><span>экспедиций</span></div><div><strong>238</strong><span>аудио</span></div></div>
       </div>
     </section>
-    <section class="pageWidth searchPanel" aria-labelledby="search-title">
+    <section class="pageWidth searchPanel sectionHeading compact" aria-labelledby="search-title">
       <div>
-        <span class="searchBadge">Прототип</span>
+        <span class="eyebrow dark">Прототип</span>
         <h2 id="search-title">Интеллектуальный поиск</h2>
         <p>Ищите материалы этномузыковедческой коллекции с помощью искусственного интеллекта.</p>
       </div>
       <div class="searchAction">
-        <a href="https://194-226-126-176.sslip.io/login" target="_blank" rel="noopener noreferrer">Перейти к поиску <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="auroraTextLink" href="https://194-226-126-176.sslip.io/login" target="_blank" rel="noopener noreferrer">Перейти к поиску <svg class="auroraButtonArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
         <small>Требуется авторизация</small>
       </div>
     </section>
