@@ -617,7 +617,8 @@ main,
 </style>
 <link rel="stylesheet" href="portal-footer.css">
 <style>
-.audioPanel { position:relative; isolation:isolate; color:#f4f7f8; padding-inline:clamp(18px,3.2vw,46px); border:0; border-radius:var(--radius-lg); background:linear-gradient(105deg,rgba(8,20,35,.75),rgba(21,38,55,.63) 52%,rgba(9,31,45,.7)); box-shadow:0 24px 70px rgba(7,18,30,.18); backdrop-filter:blur(9px) saturate(.9); }
+.audioPanel { padding-inline:clamp(18px,3.2vw,46px); }
+.audioPanel, .searchPanel { position:relative; isolation:isolate; color:#f4f7f8; border:0; border-radius:var(--radius-lg); background:linear-gradient(105deg,rgba(8,20,35,.75),rgba(21,38,55,.63) 52%,rgba(9,31,45,.7)); box-shadow:0 24px 70px rgba(7,18,30,.18); backdrop-filter:blur(9px) saturate(.9); }
 .audioPanel::before { content:none; }
 .audioPanel .eyebrow.dark { color:rgba(235,245,247,.58); }
 .audioPanel .trackTag { color:rgba(238,247,248,.66); border-color:rgba(226,243,245,.2); }
@@ -719,6 +720,8 @@ body { overflow-x:hidden; }
   .galleryCard1 .galleryCopy small { font-size:13px; }
 }
 </style>
+<link rel="stylesheet" href="portal-search.css">
+<script defer src="portal-search.js"></script>
 </head>
 <body>
 <header class="siteHeader">
@@ -742,6 +745,17 @@ body { overflow-x:hidden; }
           <aside class="mapInfoRail"><article class="peopleCardDock" id="peopleCard"><span class="peopleCardAccent"></span><h3 id="cardTitle"></h3><p id="cardSubtitle"></p><dl><div><dt>Фото:</dt><dd id="cardPhotos"></dd></div><div><dt>Аудио:</dt><dd id="cardAudio"></dd></div><div><dt>Публикации:</dt><dd id="cardPubs"></dd></div></dl><a class="auroraButton" id="peopleDetails" href="ethnoses.html?group=samoyedic"><span>Подробнее</span><svg class="auroraButtonArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></article></aside>
         </div>
         <div class="mapStats"><div><strong>20</strong><span>этносов</span></div><div><strong>170</strong><span>экспедиций</span></div><div><strong>238</strong><span>аудио</span></div></div>
+      </div>
+    </section>
+    <section class="pageWidth searchPanel" aria-labelledby="search-title">
+      <div>
+        <span class="searchBadge">Прототип</span>
+        <h2 id="search-title">Интеллектуальный поиск</h2>
+        <p>Ищите материалы этномузыковедческой коллекции с помощью искусственного интеллекта.</p>
+      </div>
+      <div class="searchAction">
+        <a href="https://194-226-126-176.sslip.io/login" target="_blank" rel="noopener noreferrer">Перейти к поиску <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <small>Требуется авторизация</small>
       </div>
     </section>
     <section class="pageWidth directionGrid" aria-label="Разделы портала">

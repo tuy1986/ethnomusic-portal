@@ -1,0 +1,64 @@
+nav a.portalSearch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid #49caca;
+  border-radius: 22px;
+  font-size: 14px;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
+  transition: box-shadow .2s;
+}
+nav a.portalSearch::after { display: none; }
+nav a.portalSearch:is(:hover,:focus-visible), .searchAction a:is(:hover,:focus-visible) {
+  box-shadow: 0 0 20px #50e7da66;
+}
+.portalSearch svg { flex: none; }
+nav.mobile-nav.is-open, nav.mobileNav.isOpen { max-height: 72svh; overflow-y: auto; }
+nav:is(.mobile-nav,.mobileNav) a.portalSearch { margin: 8px; }
+@media (max-width: 1460px) {
+  nav.desktopNav { gap: 1.3vw; }
+  nav.desktopNav a { font-size: 13px; }
+  nav:is(.desktopNav,.desktop-nav) a.portalSearch { padding: 10px; }
+  :is(.desktopNav,.desktop-nav) .portalSearch span { display: none; }
+}
+.searchPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+  padding: clamp(22px, 3.5vw, 56px);
+}
+.searchBadge { color: #91efe4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+.searchPanel h2 { margin: 12px 0; font-size: clamp(min(6.8vw, 26px), 3vw, 44px); line-height: 1.1; }
+.searchPanel p { margin: 0; max-width: 560px; color: #deebf5; line-height: 1.55; }
+.searchAction { display: grid; gap: 10px; text-align: center; flex: none; }
+.searchAction a { background: #aff9ec; color: #10243b; padding: 15px 24px; border-radius: 32px; font-weight: 650; }
+.searchAction svg { margin-left: 10px; vertical-align: middle; }
+.searchAction small { color: #e3f5ff; }
+@media (max-width: 800px) {
+  .searchPanel { flex-direction: column; align-items: stretch; border-radius: 20px; }
+}
+
+.searchPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url("public/museum/notation-divider.svg") center / cover no-repeat;
+  filter: invert(1) grayscale(1) brightness(1.8);
+  opacity: .72;
+  mask-image: linear-gradient(90deg, #0001 38%, #000 60%, #0002 80%);
+}
+.searchPanel > div { position: relative; }
+@media (max-width: 800px) {
+  .searchPanel::before {
+    background-size: auto 100px;
+    background-position: 58% top;
+    mask-image: linear-gradient(125deg, transparent 25%, black 60%);
+  }
+}
